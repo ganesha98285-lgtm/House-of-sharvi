@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#0a0708" />
-  <meta name="description" content="House of Sharvi — handcrafted artificial jewellery. Crafting Elegance. Explore our floating atelier of earrings, necklaces, bracelets, rings & sets." />
-  <title>House of Sharvi — Crafting Elegance</title>
+  <meta name="theme-color" content="#f7efe6" />
+  <meta name="description" content="House of Sharvi — handcrafted artificial jewellery. Watch each piece come to life, then meet the collection in our atelier of light." />
+  <title>House of Sharvi — The Atelier of Light</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script type="importmap">
   {
     "imports": {
@@ -19,52 +19,62 @@
   </script>
   <style>
     :root{
-      color-scheme:dark;
-      --bg:#0a0708;--rose:#e2a483;--rose-light:#ffd9c4;--rose-deep:#b06b4c;
-      --pearl:#fff4ea;--champagne:#f0cba0;--cream:#f7efe8;--muted:#b3a49c;--line:rgba(240,208,180,.16);
+      color-scheme:light;
+      --bg:#f7efe6;--cream:#fffaf3;--ink:#4c3529;--ink-soft:#6f584a;
+      --rose:#c98a6b;--rose-deep:#a86a4e;--gold:#c99a5b;--blush:#f3d5cc;--muted:#96826f;
+      --line:rgba(120,80,58,.16);
       --serif:'Playfair Display','Cormorant Garamond',Georgia,serif;
-      --body-serif:'Cormorant Garamond',Georgia,serif;
-      font-family:'Manrope',sans-serif;color:var(--cream);background:var(--bg);
+      font-family:'Manrope',sans-serif;color:var(--ink);background:var(--bg);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:auto}
     body{margin:0;min-width:320px;overflow-x:hidden;background:var(--bg)}
     a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}svg{display:block}
     .webgl{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s ease}
-    .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-    .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 280px 60px rgba(0,0,0,.72)}
-    .loader{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#0a0708;transition:opacity .8s ease}
+    .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.03;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 200px 40px rgba(120,90,70,.14)}
+    .loader{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#f7efe6;transition:opacity .8s ease}
     .loader.hide{opacity:0;pointer-events:none}
-    .loader .l-mark{width:74px;height:74px;opacity:.92;animation:pulse 1.6s ease-in-out infinite}
-    .loader .l-txt{position:absolute;bottom:16%;color:#8a7c72;font-size:10px;letter-spacing:.34em;text-transform:uppercase}
+    .loader .l-mark{width:76px;height:76px;animation:pulse 1.7s ease-in-out infinite}
+    .loader .l-txt{position:absolute;bottom:16%;color:#a48f7d;font-size:10px;letter-spacing:.34em;text-transform:uppercase}
 
-    .topbar{position:fixed;z-index:40;top:20px;left:50%;width:min(1300px,calc(100% - 40px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .8s ease}
+    .topbar{position:fixed;z-index:40;top:22px;left:50%;width:min(1300px,calc(100% - 40px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .8s ease}
     .topbar.show{opacity:1}
     .wordmark{display:flex;align-items:center;gap:12px}
-    .tiny-mark{width:48px;height:48px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+    .tiny-mark{width:48px;height:48px;filter:drop-shadow(0 6px 12px rgba(150,110,80,.28))}
     .wordmark span{display:grid;gap:3px}
-    .wordmark strong{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1;color:var(--rose-light)}
+    .wordmark strong{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1;color:var(--rose-deep)}
     .wordmark small{color:var(--muted);font-size:7px;letter-spacing:.28em;text-transform:uppercase}
     .top-actions{display:flex;align-items:center;gap:14px}
-    .top-note{color:#b8aaa1;font-size:11px}.top-note b{color:var(--rose-light);font-weight:600}
-    .top-cta{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;color:#07130b;font-size:10px;font-weight:700;background:linear-gradient(135deg,#9ff5bd,#3fc873);border-radius:99px;box-shadow:0 10px 30px rgba(63,200,115,.25)}
+    .top-note{color:var(--ink-soft);font-size:11px}.top-note b{color:var(--rose-deep);font-weight:600}
+    .top-cta{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:10px;font-weight:700;background:linear-gradient(135deg,#e2a07f,#c07a56);border-radius:99px;box-shadow:0 10px 26px rgba(192,122,86,.3)}
 
-    .progress{position:fixed;z-index:40;right:22px;top:50%;height:120px;width:2px;border-radius:2px;background:rgba(255,255,255,.08);transform:translateY(-50%)}
-    .progress span{display:block;width:100%;height:0;border-radius:2px;background:linear-gradient(var(--rose-light),var(--rose),var(--rose-deep));box-shadow:0 0 14px var(--rose)}
+    .progress{position:fixed;z-index:40;right:22px;top:50%;height:120px;width:2px;border-radius:2px;background:rgba(120,80,58,.14);transform:translateY(-50%)}
+    .progress span{display:block;width:100%;height:0;border-radius:2px;background:linear-gradient(var(--rose),var(--rose-deep));box-shadow:0 0 10px rgba(201,138,107,.5)}
 
-    .journey{position:relative;z-index:3;height:820vh;pointer-events:none}
-    .overlay{position:fixed;inset:0;z-index:5;pointer-events:none}
-    .cap{position:absolute;left:50%;top:50%;width:min(860px,88vw);transform:translate(-50%,-50%);text-align:center;opacity:0;will-change:opacity,transform}
-    .cap .kicker{margin:0 0 16px;color:var(--rose-light);font-size:10px;font-weight:600;letter-spacing:.36em;text-transform:uppercase}
-    .cap h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(46px,7vw,104px);line-height:.86;letter-spacing:-.02em}
-    .cap h1 em,.cap h2 em{font-style:italic;color:var(--rose)}
-    .cap h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,80px);line-height:.88;letter-spacing:-.02em}
-    .cap p{max-width:480px;margin:18px auto 0;color:#c3b5ac;font-size:13.5px;font-weight:300;line-height:1.8}
-    .cap .price{margin-top:12px;font-family:var(--serif);font-size:26px;color:var(--rose-light)}
-    .cap .sig{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--rose-light)}
-    .scroll-cue{position:fixed;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:#7a6d64;font-size:7px;letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s;pointer-events:none}
-    .scroll-cue i{position:relative;width:1px;height:34px;overflow:hidden;background:rgba(255,255,255,.12)}
-    .scroll-cue i:after{content:'';position:absolute;top:-100%;left:0;width:100%;height:55%;background:var(--rose);animation:scrollLine 1.8s ease-in-out infinite}
+    .journey{position:relative;z-index:3;height:880vh;pointer-events:none}
+    .overlay{position:fixed;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center}
+    .cap{position:absolute;width:min(520px,86vw);opacity:0;will-change:opacity,transform}
+    .cap.side-l{left:6vw;text-align:left}
+    .cap.side-r{right:6vw;text-align:right}
+    .cap.mid{left:50%;transform:translateX(-50%);text-align:center}
+    .cap-card{display:inline-block;padding:28px 30px;border-radius:22px;background:rgba(255,251,245,.72);border:1px solid var(--line);box-shadow:0 30px 70px rgba(120,86,60,.14);backdrop-filter:blur(14px)}
+    .cap .kicker{margin:0 0 12px;color:var(--rose-deep);font-size:10px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+    .cap h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(44px,6.5vw,92px);line-height:.9;letter-spacing:-.02em;color:var(--ink)}
+    .cap h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,64px);line-height:.94;letter-spacing:-.02em;color:var(--ink)}
+    .cap em{font-style:italic;color:var(--rose-deep)}
+    .cap p{margin:14px 0 0;color:var(--ink-soft);font-size:13px;font-weight:300;line-height:1.75}
+    .cap .meta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);letter-spacing:.04em}
+    .cap.side-r .meta{justify-content:flex-end}
+    .cap .meta span{padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.5)}
+    .cap .price{margin-top:16px;font-family:var(--serif);font-size:34px;color:var(--rose-deep);line-height:1}
+    .cap .price small{font-size:13px;color:var(--muted);font-family:'Manrope',sans-serif}
+    .cap .sig{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--rose-deep)}
+    .scroll-cue{position:fixed;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:#a48f7d;font-size:7px;letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s;pointer-events:none}
+    .scroll-cue i{position:relative;width:1px;height:34px;overflow:hidden;background:rgba(120,80,58,.2)}
+    .scroll-cue i:after{content:'';position:absolute;top:-100%;left:0;width:100%;height:55%;background:var(--rose-deep);animation:scrollLine 1.8s ease-in-out infinite}
+    .float-wa{position:fixed;right:22px;bottom:22px;z-index:45;min-height:50px;padding:0 18px;display:inline-flex;align-items:center;gap:9px;color:#0e2517;font-size:10px;font-weight:700;background:linear-gradient(135deg,#9ff5bd,#43cb78);border:1px solid rgba(255,255,255,.5);border-radius:99px;box-shadow:0 12px 30px rgba(40,150,80,.28);transition:transform .25s}
+    .float-wa:hover{transform:translateY(-3px)}
 
     .static-hero{display:none;position:relative;z-index:3;min-height:100svh;padding:150px 22px 80px;place-items:center;text-align:center}
     .no3d .static-hero,.rm .static-hero{display:grid}
@@ -72,60 +82,50 @@
     .no3d .overlay,.rm .overlay,.no3d .scroll-cue,.rm .scroll-cue{display:none}
     .no3d .webgl,.rm .webgl{opacity:0;pointer-events:none}
     .no3d .loader,.rm .loader{opacity:0;pointer-events:none}
-    .static-hero h1{margin:0;font-family:var(--serif);font-size:clamp(56px,10vw,116px);font-weight:700;line-height:.85}
-    .static-hero h1 em{font-style:italic;color:var(--rose);display:block}
-    .static-hero p{max-width:520px;margin:22px auto 0;color:#c3b5ac;font-size:14px;line-height:1.8}
+    .static-hero h1{margin:0;font-family:var(--serif);font-size:clamp(54px,10vw,112px);font-weight:600;line-height:.86}
+    .static-hero h1 em{font-style:italic;color:var(--rose-deep);display:block}
+    .static-hero p{max-width:520px;margin:22px auto 0;color:var(--ink-soft);font-size:14px;line-height:1.8}
 
-    .content{position:relative;z-index:3;background:linear-gradient(180deg,transparent,#0a0708 7%,#0a0708)}
+    .content{position:relative;z-index:3;background:linear-gradient(180deg,transparent,var(--bg) 6%,var(--bg))}
     .sec{width:min(1180px,calc(100% - 44px));margin:0 auto;padding:110px 0}
-    .sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
-    .sec-head .kicker{color:var(--rose-light);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
-    .sec-head h2{margin:16px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.5vw,76px);line-height:.9;letter-spacing:-.03em}
-    .sec-head h2 em{font-style:italic;color:var(--rose)}
-    .sec-head p{margin:18px auto 0;color:var(--muted);font-size:14px;line-height:1.8;font-weight:300}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .step{position:relative;padding:30px 24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(14px);overflow:hidden}
-    .step:before{content:'';position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--rose),transparent)}
-    .step .n{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--rose);line-height:1}
-    .step h3{margin:14px 0 8px;font-family:var(--serif);font-size:23px;font-weight:600}
-    .step p{margin:0;color:#a0938b;font-size:11px;line-height:1.6}
-    .step .glow{position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:var(--rose);filter:blur(60px);opacity:.12}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
-    .stat{text-align:center;padding:34px 16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.012));backdrop-filter:blur(14px)}
-    .stat b{display:block;font-family:var(--serif);font-size:clamp(34px,4.5vw,54px);font-weight:600;color:var(--rose-light);line-height:1}
-    .stat span{display:block;margin-top:10px;color:#a0938b;font-size:10px;letter-spacing:.06em}
-    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .svc-row{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.012));backdrop-filter:blur(12px);transition:transform .25s,border-color .25s}
-    .svc-row:hover{transform:translateY(-4px);border-color:rgba(226,164,131,.4)}
-    .svc-row .ic{flex:none;width:66px;height:66px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle at 50% 35%,rgba(226,164,131,.14),transparent 60%),rgba(255,255,255,.03)}
-    .svc-row .ic svg{width:56px;height:56px}
-    .svc-row h4{margin:0;font-family:var(--serif);font-size:19px;font-weight:600}
-    .svc-row p{margin:3px 0 0;color:#a0938b;font-size:10px}
-    .svc-row .pr{margin-left:auto;font-family:var(--serif);color:var(--rose-light);font-size:17px;white-space:nowrap}
-    .contact{position:relative;z-index:3;padding:110px 22px 60px;background:radial-gradient(circle at 50% 10%,rgba(226,164,131,.12),transparent 40%),#0a0708}
+    .sec-head{text-align:center;max-width:700px;margin:0 auto 56px}
+    .sec-head .kicker{color:var(--rose-deep);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
+    .sec-head h2{margin:16px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.5vw,74px);line-height:.92;letter-spacing:-.03em}
+    .sec-head h2 em{font-style:italic;color:var(--rose-deep)}
+    .sec-head p{margin:18px auto 0;color:var(--ink-soft);font-size:14px;line-height:1.8;font-weight:300}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+    .step{position:relative;padding:28px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#fffaf3,#fdf1e6);box-shadow:0 20px 50px rgba(150,110,80,.08)}
+    .step .n{font-family:var(--serif);font-size:40px;font-weight:600;color:var(--rose);line-height:1}
+    .step h3{margin:12px 0 8px;font-family:var(--serif);font-size:22px;font-weight:600}
+    .step p{margin:0;color:var(--ink-soft);font-size:11px;line-height:1.6}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{position:relative;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#fffaf3,#fdf0e4);box-shadow:0 20px 50px rgba(150,110,80,.08);transition:transform .3s,box-shadow .3s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(150,110,80,.16)}
+    .card .art{height:190px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 38%,rgba(201,138,107,.14),transparent 62%),#fbf3ea}
+    .card .art svg{width:74%;height:74%}
+    .card .row{margin-top:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .card h4{margin:0;font-family:var(--serif);font-size:21px;font-weight:600}
+    .card .sub{margin:4px 0 0;color:var(--muted);font-size:10px}
+    .card .pr{font-family:var(--serif);font-size:19px;color:var(--rose-deep);white-space:nowrap}
+    .card .order{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);color:var(--rose-deep);font-size:10px;font-weight:600}
+    .contact{position:relative;z-index:3;padding:110px 22px 70px;background:radial-gradient(circle at 50% 8%,rgba(201,138,107,.14),transparent 42%),var(--bg)}
     .contact-inner{width:min(1120px,100%);margin:0 auto;text-align:center}
-    .contact h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(44px,6vw,88px);line-height:.88;letter-spacing:-.03em}
-    .contact h2 em{font-style:italic;color:var(--rose)}
-    .contact .sub{max-width:540px;margin:20px auto 0;color:#b3a49c;font-size:13px;line-height:1.8}
-    .cgrid{margin:48px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px}
-    .ccard{padding:28px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(16px);text-align:left}
-    .ccard .lbl{color:var(--rose);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
-    .ccard .v{margin-top:10px;font-family:var(--serif);font-size:20px}
-    .ccard a.v{display:block}.ccard a.v:hover{color:var(--rose-light)}
+    .contact h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(42px,6vw,84px);line-height:.9;letter-spacing:-.03em}
+    .contact h2 em{font-style:italic;color:var(--rose-deep)}
+    .contact .sub{max-width:540px;margin:20px auto 0;color:var(--ink-soft);font-size:13px;line-height:1.8}
     .cta-row{margin:40px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
     .btn{min-height:54px;padding:0 24px;display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;border-radius:99px;border:1px solid transparent;transition:transform .25s}
     .btn:hover{transform:translateY(-3px)}
-    .btn-wa{color:#07130b;background:linear-gradient(135deg,#9ff5bd,#3fc873);box-shadow:0 15px 36px rgba(63,200,115,.24)}
-    .btn-ig{color:#120d03;background:linear-gradient(135deg,#ffd9c4,#e0a17f);box-shadow:0 15px 36px rgba(224,161,127,.24)}
-    .btn-mail{color:var(--cream);border-color:var(--line);background:rgba(255,255,255,.04)}
-    .owner{margin:40px auto 0;color:#a0938b;font-size:11px}.owner b{color:var(--cream);font-family:var(--serif);font-size:15px}
-    .footer{margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);width:min(1120px,100%);margin-inline:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#6c6058;font-size:9px;letter-spacing:.05em}
-    .reveal{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s ease}
+    .btn-wa{color:#0e2517;background:linear-gradient(135deg,#9ff5bd,#43cb78);box-shadow:0 15px 34px rgba(40,150,80,.24)}
+    .btn-ig{color:#fff;background:linear-gradient(135deg,#e2a07f,#c07a56);box-shadow:0 15px 34px rgba(192,122,86,.28)}
+    .owner{margin:38px auto 0;color:var(--ink-soft);font-size:11px}.owner b{color:var(--ink);font-family:var(--serif);font-size:15px}
+    .footer{margin-top:54px;padding-top:26px;border-top:1px solid var(--line);width:min(1120px,100%);margin-inline:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#a08b78;font-size:9px;letter-spacing:.05em}
+    .reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s ease}
     .reveal.in{opacity:1;transform:none}
     @keyframes scrollLine{0%{transform:translateY(0)}100%{transform:translateY(360%)}}
     @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
-    @media(max-width:900px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.svc-grid{grid-template-columns:1fr 1fr}.top-note{display:none}.topbar{width:calc(100% - 26px)}.cgrid{grid-template-columns:1fr}}
-    @media(max-width:600px){.topbar{top:12px}.tiny-mark{width:42px;height:42px}.wordmark strong{font-size:18px}.wordmark small{display:none}.cap p{display:none}.svc-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.progress{right:8px}.footer{justify-content:center;text-align:center}}
+    @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.top-note{display:none}.topbar{width:calc(100% - 26px)}.cap.side-l,.cap.side-r{left:50%;right:auto;transform:translateX(-50%);text-align:center}.cap.side-r .meta{justify-content:center}}
+    @media(max-width:600px){.topbar{top:12px}.tiny-mark{width:42px;height:42px}.wordmark strong{font-size:18px}.wordmark small{display:none}.cap p{display:none}.cap-card{padding:20px 22px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.progress{right:8px}.footer{justify-content:center;text-align:center}}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
   </style>
 </head>
@@ -134,13 +134,13 @@
   <div class="grain"></div><div class="vignette"></div>
 
   <div class="loader" id="loader">
-    <svg class="l-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0cc"/><stop offset=".5" stop-color="#d99a78"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="none" stroke="url(#lg)" stroke-width="4"/><text x="60" y="78" text-anchor="middle" fill="url(#lg)" font-family="Georgia" font-size="46" font-weight="bold" letter-spacing="-4">HS</text></svg>
-    <div class="l-txt">Opening the atelier…</div>
+    <svg class="l-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7b48f"/><stop offset=".5" stop-color="#c07a56"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="none" stroke="url(#lg)" stroke-width="4"/><text x="60" y="78" text-anchor="middle" fill="url(#lg)" font-family="Georgia" font-size="46" font-weight="bold" letter-spacing="-4">HS</text></svg>
+    <div class="l-txt">Setting the atelier…</div>
   </div>
 
   <header class="topbar" id="topbar">
     <a class="wordmark" href="#top" aria-label="House of Sharvi home">
-      <svg class="tiny-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0cc"/><stop offset=".5" stop-color="#d99a78"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#1a1012" stroke="url(#mg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#mg)" stroke-width="1.4"/><text x="60" y="78" text-anchor="middle" fill="url(#mg)" font-family="Georgia" font-size="46" font-weight="bold" letter-spacing="-4">HS</text></svg>
+      <svg class="tiny-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7b48f"/><stop offset=".5" stop-color="#c07a56"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#fff7f0" stroke="url(#mg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#mg)" stroke-width="1.2"/><text x="60" y="78" text-anchor="middle" fill="url(#mg)" font-family="Georgia" font-size="46" font-weight="bold" letter-spacing="-4">HS</text></svg>
       <span><strong>House of Sharvi</strong><small>Crafting Elegance</small></span>
     </a>
     <div class="top-actions"><span class="top-note">Handcrafted · Est. 2024</span><a class="top-cta wa-link" href="#">Order on WhatsApp ↗</a></div>
@@ -148,19 +148,22 @@
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <div class="overlay" id="overlay">
-    <div class="cap" data-at="0.16"><p class="kicker">Welcome to House of Sharvi</p><h2>Step into the <em>atelier.</em></h2><p>The doors are open — enter our world of handcrafted elegance.</p></div>
-    <div class="cap" data-at="0.36"><p class="kicker">Handcrafted with love · Est. 2024</p><h2>Crafting <em>Elegance</em></h2><p class="sig">House of Sharvi</p></div>
-    <div class="cap" data-at="0.52"><p class="kicker">The Earring Gallery</p><h2>Pearl Drops &amp; <em>Chandbaali</em></h2><p>Gulnaar pearl drops and festive Ruhani chandbaali — light, elegant, everyday-to-occasion.</p><p class="price">from ₹1,299</p></div>
-    <div class="cap" data-at="0.68"><p class="kicker">The Necklace Gallery</p><h2>Statement <em>Haars</em></h2><p>Noor kundan-inspired haar &amp; the Aabha celestial gift set — made to be remembered.</p><p class="price">from ₹2,899</p></div>
-    <div class="cap" data-at="0.84"><p class="kicker">Bracelets, Rings &amp; more</p><h2>Meher &amp; <em>Sitara</em></h2><p>Meher crystal kada and the Sitara cocktail ring — quiet sparkle for every hand.</p><p class="price">from ₹999</p></div>
+    <div class="cap mid" data-at="0"><div class="cap-card"><p class="kicker">Handcrafted artificial jewellery</p><h1>House of <em>Sharvi</em></h1><p>Every piece is made by hand, with love. Scroll to watch one come to life — then meet the collection.</p></div></div>
+    <div class="cap side-l" data-at="0.125"><div class="cap-card"><p class="kicker">The Making · 01</p><h2>It begins with <em>an idea.</em></h2><p>A mood, a memory, a hand-drawn sketch — the first spark of every Sharvi piece.</p></div></div>
+    <div class="cap side-r" data-at="0.25"><div class="cap-card"><p class="kicker">The Making · 02</p><h2>Shaped <em>by hand.</em></h2><p>Wire is bent, smoothed and formed — slowly, patiently, until the shape feels just right.</p></div></div>
+    <div class="cap mid" data-at="0.375"><div class="cap-card"><p class="kicker">The Making · 03</p><h2>Set, <em>pearl by pearl.</em></h2><p>Each pearl and stone is placed by hand. Watch the necklace come together as you scroll.</p></div></div>
+    <div class="cap side-l" data-at="0.5"><div class="cap-card"><p class="kicker">The Collection · Earrings</p><h2>Gulnaar <em>Pearl Drops</em></h2><div class="meta"><span>Rose-gold finish</span><span>Freshwater-look pearl</span><span>Handmade in 3 days</span></div><div class="price">₹1,299 <small>/ pair</small></div></div></div>
+    <div class="cap side-r" data-at="0.625"><div class="cap-card"><p class="kicker">The Collection · Necklaces</p><h2>Noor <em>Statement Haar</em></h2><div class="meta"><span>Kundan-inspired</span><span>42 hand-set stones</span><span>Handmade in 6 days</span></div><div class="price">₹2,899</div></div></div>
+    <div class="cap side-l" data-at="0.75"><div class="cap-card"><p class="kicker">The Collection · Bracelets</p><h2>Meher <em>Crystal Kada</em></h2><div class="meta"><span>Adjustable</span><span>Crystal setting</span><span>Handmade in 4 days</span></div><div class="price">₹1,599</div></div></div>
+    <div class="cap side-r" data-at="0.875"><div class="cap-card"><p class="kicker">The Collection · Rings</p><h2>Sitara <em>Cocktail Ring</em></h2><div class="meta"><span>Free size</span><span>Statement solitaire</span><span>Handmade in 2 days</span></div><div class="price">₹999</div></div></div>
   </div>
-  <div class="scroll-cue" id="cue"><span>Scroll to enter</span><i></i></div>
+  <div class="scroll-cue" id="cue"><span>Scroll to begin</span><i></i></div>
 
   <section class="journey" id="top" aria-hidden="true"></section>
 
   <div class="static-hero">
     <div>
-      <p style="color:var(--rose-light);letter-spacing:.3em;font-size:10px;text-transform:uppercase">Handcrafted artificial jewellery · Est. 2024</p>
+      <p style="color:var(--rose-deep);letter-spacing:.3em;font-size:10px;text-transform:uppercase">Handcrafted artificial jewellery · Est. 2024</p>
       <h1 style="margin-top:14px">House of<em>Sharvi</em></h1>
       <p>Crafting Elegance — handmade earrings, necklaces, bracelets, rings &amp; sets, made to celebrate you.</p>
     </div>
@@ -170,43 +173,35 @@
     <section class="sec" id="craft">
       <div class="sec-head reveal"><p class="kicker">The Sharvi touch</p><h2>Made slowly, <em>worn forever.</em></h2><p>Not factory-perfect — human-perfect. Every piece carries the small, beautiful marks of hands that cared.</p></div>
       <div class="steps">
-        <div class="step reveal"><div class="glow"></div><div class="n">01</div><h3>Dreamed with detail</h3><p>Every piece begins with a mood, a celebration and a hand-drawn idea.</p></div>
-        <div class="step reveal"><div class="glow"></div><div class="n">02</div><h3>Made by hand</h3><p>Each stone, pearl and fitting is carefully placed and finished by hand.</p></div>
-        <div class="step reveal"><div class="glow"></div><div class="n">03</div><h3>Packed with love</h3><p>Your jewellery arrives gift-ready, protected and made to feel special.</p></div>
-      </div>
-      <div class="stats">
-        <div class="stat reveal"><b>100%</b><span>Hand-finished</span></div>
-        <div class="stat reveal"><b>Small</b><span>Thoughtful batches</span></div>
-        <div class="stat reveal"><b>Gift</b><span>Ready packaging</span></div>
-        <div class="stat reveal"><b>You</b><span>At the heart of it</span></div>
+        <div class="step reveal"><div class="n">01</div><h3>Sketched</h3><p>Every design begins with a mood, a celebration and a hand-drawn idea.</p></div>
+        <div class="step reveal"><div class="n">02</div><h3>Shaped</h3><p>Wire and metal are bent, smoothed and formed entirely by hand.</p></div>
+        <div class="step reveal"><div class="n">03</div><h3>Set</h3><p>Every pearl, crystal and stone is placed and secured, one by one.</p></div>
+        <div class="step reveal"><div class="n">04</div><h3>Gifted</h3><p>Polished, checked and packed gift-ready — made to feel special.</p></div>
       </div>
     </section>
 
     <section class="sec" id="collection">
-      <div class="sec-head reveal"><p class="kicker">The collection</p><h2>Find your <em>signature.</em></h2></div>
-      <div class="svc-grid" id="svcGrid"></div>
-      <p class="reveal" style="text-align:center;margin-top:26px;color:#6c6058;font-size:9px;letter-spacing:.08em">Preview collection &amp; sample pricing · Final availability confirmed personally on WhatsApp.</p>
+      <div class="sec-head reveal"><p class="kicker">The full collection</p><h2>Find your <em>signature.</em></h2></div>
+      <div class="grid" id="grid"></div>
+      <p class="reveal" style="text-align:center;margin-top:26px;color:#a08b78;font-size:9px;letter-spacing:.08em">Preview collection &amp; sample pricing · Final availability confirmed personally on WhatsApp.</p>
     </section>
 
     <section class="contact" id="contact">
       <div class="contact-inner">
-        <svg class="tiny-mark" style="width:92px;height:92px;margin:0 auto 22px" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0cc"/><stop offset=".5" stop-color="#d99a78"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#1a1012" stroke="url(#cg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#cg)" stroke-width="1.4"/><text x="60" y="78" text-anchor="middle" fill="url(#cg)" font-family="Georgia" font-size="46" font-weight="bold" letter-spacing="-4">HS</text></svg>
+        <svg class="tiny-mark" style="width:96px;height:96px;margin:0 auto 22px" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7b48f"/><stop offset=".5" stop-color="#c07a56"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#fff7f0" stroke="url(#cg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#cg)" stroke-width="1.2"/><text x="60" y="78" text-anchor="middle" fill="url(#cg)" font-family="Georgia" font-size="46" font-weight="bold" letter-spacing="-4">HS</text></svg>
         <h2 class="reveal">Let's find your<br><em>perfect sparkle.</em></h2>
-        <p class="sub reveal">Message us for the latest designs, availability and a little help choosing something made for your moment.</p>
-        <div class="cgrid">
-          <div class="ccard reveal"><div class="lbl">Order / Enquire</div><a class="v wa-link" href="#">WhatsApp us ↗</a><div class="lbl" style="margin-top:16px">Instagram</div><a class="v" id="igLink" href="#">@houseofsharvi</a></div>
-          <div class="ccard reveal"><div class="lbl">The house</div><div class="v" style="font-size:17px">House of Sharvi</div><div class="lbl" style="margin-top:14px">Since</div><div class="v" style="font-size:17px">Est. 2024 · Crafting Elegance</div></div>
-          <div class="ccard reveal"><div class="lbl">Why us</div><div class="v" style="font-size:15px">Handmade with care</div><div class="v" style="font-size:15px">Gift-ready packaging</div><div class="v" style="font-size:15px">Easy WhatsApp ordering</div></div>
-        </div>
+        <p class="sub reveal">Message us for the latest designs, availability and a little help choosing something made just for your moment.</p>
         <div class="cta-row reveal">
           <a class="btn btn-wa wa-link" href="#">◉ Order on WhatsApp</a>
-          <a class="btn btn-ig" id="igBtn" href="#">✦ Instagram</a>
+          <a class="btn btn-ig" id="igBtn" href="#">✦ Follow on Instagram</a>
         </div>
-        <div class="owner reveal">Handcrafted artificial jewellery · <b>House of Sharvi</b></div>
-        <footer class="footer"><span>HOUSE OF SHARVI · CRAFTING ELEGANCE</span><span>HANDCRAFTED ARTIFICIAL JEWELLERY · EST. 2024</span><span>© <span id="year"></span> House of Sharvi</span></footer>
+        <div class="owner reveal">Handcrafted artificial jewellery · <b>House of Sharvi</b> · Crafting Elegance</div>
+        <footer class="footer"><span>HOUSE OF SHARVI · EST. 2024</span><span>HANDMADE · GIFT-READY · MADE WITH LOVE</span><span>© <span id="year"></span> House of Sharvi</span></footer>
       </div>
     </section>
   </div>
+
+  <a class="float-wa wa-link" href="#" aria-label="Order on WhatsApp">◉ <span>Order on WhatsApp</span></a>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
@@ -214,18 +209,18 @@
 
   <script>
     (()=>{
-      // TODO: set the shop's WhatsApp number (country code, no +), e.g. '9198XXXXXXXX'. Blank = opens contact chooser.
+      // TODO: set the shop's WhatsApp number (country code, no +), e.g. '9198XXXXXXXX'. Blank = contact chooser.
       const WA='';
-      const IG='https://instagram.com/'; // TODO: set the real Instagram handle URL
+      const IG='https://instagram.com/'; // TODO: real Instagram profile URL
       const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
       const general='Hi House of Sharvi! ✨ I would love to explore your handcrafted jewellery collection. Please share the latest catalogue and ordering details.';
       document.querySelectorAll('.wa-link').forEach(a=>{a.href=wa(general);a.target='_blank';a.rel='noreferrer'});
-      document.querySelectorAll('#igLink,#igBtn').forEach(a=>{a.href=IG;a.target='_blank';a.rel='noreferrer'});
+      const ig=document.querySelector('#igBtn');if(ig){ig.href=IG;ig.target='_blank';ig.rel='noreferrer';}
       document.querySelector('#year').textContent=new Date().getFullYear();
 
-      function jewel(type,color,id){
+      function jewelSVG(type,color,id){
         const g=`ic-${id}`;const st=`fill="none" stroke="url(#${g})" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;
-        const pearl=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff3e7" stroke="${color}"/>`;
+        const pearl=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6ef" stroke="${color}"/>`;
         let b='';
         if(type==='drops')b=`<path d="M92 55l14 14-14 14-14-14z" fill="${color}"/><path d="M208 55l14 14-14 14-14-14z" fill="${color}"/><path d="M92 84q-30 44 0 104 30-60 0-104M208 84q-30 44 0 104 30-60 0-104" ${st}/>${pearl(92,192,12)}${pearl(208,192,12)}`;
         if(type==='necklace')b=`<path d="M46 52q24 150 104 156 80-6 104-156" ${st}/>${[80,104,128,152,176,200,224].map(x=>pearl(x,150+Math.abs(152-x)*.3)).join('')}<path d="M152 196l16 16-16 16-16-16z" fill="${color}"/>`;
@@ -233,21 +228,21 @@
         if(type==='ring')b=`<ellipse cx="150" cy="158" rx="56" ry="66" ${st}/><path d="M150 40l20 34-20 30-20-30z" fill="${color}" stroke="#fff" stroke-width="2"/>`;
         if(type==='chand')b=`<path d="M150 44l14 14-14 14-14-14z" fill="${color}"/><path d="M108 108a42 42 0 1 0 84 0 30 30 0 1 1-84 0" ${st}/>${[-30,-15,0,15,30].map(d=>pearl(150+d,172-Math.abs(d)*.2,6)).join('')}`;
         if(type==='set')b=`<path d="M56 56q22 130 94 136 72-6 94-136" ${st}/>${[92,118,150,182,208].map(x=>pearl(x,150+Math.abs(150-x)*.22)).join('')}<path d="M150 190l14 14-14 14-14-14z" fill="${color}"/><g transform="translate(0,-6)">${pearl(72,96,9)}${pearl(228,96,9)}</g>`;
-        return `<svg viewBox="0 0 300 240" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6d4"/><stop offset=".45" stop-color="${color}"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs><ellipse cx="150" cy="214" rx="86" ry="12" fill="${color}" opacity=".12"/>${b}</svg>`;
+        return `<svg viewBox="0 0 300 240" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eec2a4"/><stop offset=".5" stop-color="${color}"/><stop offset="1" stop-color="#8f5638"/></linearGradient></defs>${b}</svg>`;
       }
       const items=[
-        ['drops','#e2a483','Gulnaar Pearl Drops','Earrings · Rose-gold & pearl','₹1,299'],
-        ['necklace','#f0cba0','Noor Statement Haar','Necklace · Kundan inspired','₹2,899'],
-        ['bracelet','#e0a17f','Meher Crystal Kada','Bracelet · Adjustable','₹1,599'],
-        ['ring','#e9b6c4','Sitara Cocktail Ring','Ring · Free size','₹999'],
-        ['chand','#e2a483','Ruhani Chandbaali','Earrings · Festive edit','₹1,849'],
-        ['set','#f0b6c8','Aabha Celestial Set','Necklace + earrings','₹3,499'],
-        ['drops','#f0cba0','Saanjh Danglers','Earrings · Everyday','₹1,099'],
-        ['necklace','#e2a483','Rani Choker','Necklace · Statement','₹2,499'],
-        ['ring','#e9b6c4','Noorie Ring Set','Rings · Stackable','₹1,199']
+        ['drops','#c98a6b','Gulnaar Pearl Drops','Earrings · Rose-gold & pearl','₹1,299'],
+        ['necklace','#c99a5b','Noor Statement Haar','Necklace · Kundan inspired','₹2,899'],
+        ['bracelet','#c98a6b','Meher Crystal Kada','Bracelet · Adjustable','₹1,599'],
+        ['ring','#c77e8e','Sitara Cocktail Ring','Ring · Free size','₹999'],
+        ['chand','#c98a6b','Ruhani Chandbaali','Earrings · Festive edit','₹1,849'],
+        ['set','#c77e8e','Aabha Celestial Set','Necklace + earrings','₹3,499'],
+        ['drops','#c99a5b','Saanjh Danglers','Earrings · Everyday','₹1,099'],
+        ['necklace','#c98a6b','Rani Choker','Necklace · Statement','₹2,499'],
+        ['ring','#c77e8e','Noorie Ring Set','Rings · Stackable','₹1,199']
       ];
-      document.querySelector('#svcGrid').innerHTML=items.map((s,i)=>`<a class="svc-row wa-link2" data-item="${s[2]}" data-price="${s[4]}" href="#"><span class="ic">${jewel(s[0],s[1],'g'+i)}</span><span><h4>${s[2]}</h4><p>${s[3]}</p></span><span class="pr">${s[4]}</span></a>`).join('');
-      document.querySelectorAll('.wa-link2').forEach(a=>{a.href=wa(`Hi House of Sharvi! ✨ I would like to order "${a.dataset.item}" (${a.dataset.price}). Please share availability and delivery details.`);a.target='_blank';a.rel='noreferrer'});
+      document.querySelector('#grid').innerHTML=items.map((s,i)=>`<a class="card wa-item" data-item="${s[2]}" data-price="${s[4]}" href="#"><div class="art">${jewelSVG(s[0],s[1],'g'+i)}</div><div class="row"><div><h4>${s[2]}</h4><p class="sub">${s[3]}</p></div><div class="pr">${s[4]}</div></div><div class="order"><span>Order on WhatsApp</span><span>↗</span></div></a>`).join('');
+      document.querySelectorAll('.wa-item').forEach(a=>{a.href=wa(`Hi House of Sharvi! ✨ I would like to order "${a.dataset.item}" (${a.dataset.price}). Please share availability and delivery details.`);a.target='_blank';a.rel='noreferrer'});
 
       const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
       document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -261,7 +256,7 @@
     if(rm){document.documentElement.classList.add('rm');loaderEl.classList.add('hide');}
     else{
     try{
-      if(document.fonts&&document.fonts.ready){try{await document.fonts.ready;await Promise.all([document.fonts.load("700 60px 'Playfair Display'"),document.fonts.load("italic 700 60px 'Playfair Display'"),document.fonts.load("italic 600 54px 'Playfair Display'"),document.fonts.load("500 40px 'Manrope'")]);}catch(e){}}
+      if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
       const THREE=await import('three');
       const {EffectComposer}=await import('three/addons/postprocessing/EffectComposer.js');
       const {RenderPass}=await import('three/addons/postprocessing/RenderPass.js');
@@ -274,219 +269,135 @@
       const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
       renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:2));
       renderer.setSize(innerWidth,innerHeight);
-      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.98;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 
       const scene=new THREE.Scene();
-      scene.fog=new THREE.FogExp2(0x0b0709,0.017);
+      scene.fog=new THREE.FogExp2(0xf3e7d8,0.016);
 
-      // dusk boutique-district sky
-      const skyTex=(()=>{const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#231226');g.addColorStop(.5,'#2c1a2a');g.addColorStop(.78,'#3a2530');g.addColorStop(1,'#5a3a34');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+      // soft light gradient backdrop (ivory -> blush)
+      const skyTex=(()=>{const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#fdf6ee');g.addColorStop(.55,'#f7ece0');g.addColorStop(1,'#f0d9cf');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
       scene.background=skyTex;
 
       const pmrem=new THREE.PMREMGenerator(renderer);
       scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
 
-      const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,300);
-      camera.position.set(0,4.2,24);
+      const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.1,300);
+      camera.position.set(0,2.4,9);
 
-      // lights
-      scene.add(new THREE.AmbientLight(0x50384a,0.45));
-      const moon=new THREE.DirectionalLight(0xe6c0d0,0.7);moon.position.set(-8,14,10);scene.add(moon);
-      const warmExt=new THREE.PointLight(0xffb890,26,34);warmExt.position.set(0,6,12);scene.add(warmExt);
+      // bright airy lighting
+      scene.add(new THREE.HemisphereLight(0xfff6ec,0xf3ddc9,1.05));
+      const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-6,10,6);scene.add(key);
+      const fill=new THREE.DirectionalLight(0xffe9d6,0.8);fill.position.set(8,4,4);scene.add(fill);
 
-      // materials — rose-gold / marble
-      const marbleWall=new THREE.MeshStandardMaterial({color:0x241a20,roughness:.8,metalness:.08,envMapIntensity:.7});
-      const marbleTrim=new THREE.MeshStandardMaterial({color:0x33242c,roughness:.55,metalness:.12});
-      const roseGold=new THREE.MeshStandardMaterial({color:0xdaa07f,metalness:1,roughness:.24,envMapIntensity:1.5});
-      const roseGoldGlow=new THREE.MeshStandardMaterial({color:0xe7b48f,metalness:1,roughness:.28,emissive:0x4a2418,emissiveIntensity:.6,envMapIntensity:1.5});
-      const displayGlass=new THREE.MeshPhysicalMaterial({color:0xffe6d0,metalness:0,roughness:.15,transmission:.6,thickness:1,emissive:0xffcf9e,emissiveIntensity:.5});
-      const doorGlass=new THREE.MeshPhysicalMaterial({color:0x1a0f12,metalness:.3,roughness:.08,clearcoat:1,transmission:.4,thickness:1,envMapIntensity:1.2,emissive:0x2a1508,emissiveIntensity:.3});
-      const marbleFloor=new THREE.MeshStandardMaterial({color:0x140e11,metalness:.35,roughness:.14,envMapIntensity:1.3});
-      const gemMat=new THREE.MeshPhysicalMaterial({color:0xffd8e0,metalness:0,roughness:.05,transmission:.95,thickness:1.5,ior:1.7,envMapIntensity:1.6,emissive:0x3a1020,emissiveIntensity:.15});
-      const pearlMat=new THREE.MeshPhysicalMaterial({color:0xfff4ea,metalness:.1,roughness:.15,clearcoat:1,envMapIntensity:1.3,emissive:0x5a4038,emissiveIntensity:.1});
+      // materials — light, precious
+      const roseGold=new THREE.MeshStandardMaterial({color:0xdca384,metalness:1,roughness:.22,envMapIntensity:1.6});
+      const gold=new THREE.MeshStandardMaterial({color:0xd7b26a,metalness:1,roughness:.24,envMapIntensity:1.6});
+      const pearlMat=new THREE.MeshPhysicalMaterial({color:0xfffaf4,metalness:.05,roughness:.16,clearcoat:1,clearcoatRoughness:.2,envMapIntensity:1.4});
+      const gemPink=new THREE.MeshPhysicalMaterial({color:0xffd3dc,metalness:0,roughness:.03,transmission:.98,thickness:1.4,ior:1.7,envMapIntensity:1.7});
+      const gemClear=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:.98,thickness:1.4,ior:1.8,envMapIntensity:1.7});
+      const marble=new THREE.MeshStandardMaterial({color:0xf4ece0,metalness:0,roughness:.5,envMapIntensity:.6});
+      const porcelain=new THREE.MeshStandardMaterial({color:0xf3ddd2,metalness:0,roughness:.6,envMapIntensity:.5});
+      const petalMat=new THREE.MeshStandardMaterial({color:0xf3c9c2,metalness:0,roughness:.7,side:THREE.DoubleSide,transparent:true,opacity:.9});
 
-      const maxAniso=renderer.capabilities.getMaxAnisotropy();
-      function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
-      function tex(c){const t=new THREE.CanvasTexture(c);t.anisotropy=maxAniso;t.colorSpace=THREE.SRGBColorSpace;return t;}
-      const PF="'Playfair Display', Georgia, serif";const MP="'Manrope', sans-serif";
-      function fitFont(x,text,max,weight,style){let s=210;do{x.font=`${style||''} ${weight} ${s}px ${PF}`;if(x.measureText(text).width<=max)break;s-=3;}while(s>18);return s;}
+      // fake soft contact-shadow texture
+      const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(120,86,60,.42)');g.addColorStop(1,'rgba(120,86,60,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+      function contactShadow(x,z,s=3){const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,0.02,z);scene.add(m);}
 
-      function plaqueTex(){
-        const c=makeCanvas(560,360),x=c.getContext('2d');
-        const g=x.createLinearGradient(0,0,560,360);g.addColorStop(0,'#4a2c1e');g.addColorStop(.5,'#7a4a34');g.addColorStop(1,'#3a2016');x.fillStyle=g;x.fillRect(0,0,560,360);
-        x.strokeStyle='#f0c9a8';x.lineWidth=6;x.strokeRect(20,20,520,320);
-        x.strokeStyle='rgba(255,235,215,.25)';x.lineWidth=2;x.strokeRect(32,32,496,296);
-        x.textAlign='center';
-        x.fillStyle='#ffe0cc';x.font=`700 ${fitFont(x,'HOUSE OF SHARVI',480,'700')}px ${PF}`;x.fillText('HOUSE OF SHARVI',280,120);
-        x.fillStyle='#f2d3b8';x.font=`italic 600 40px ${PF}`;x.fillText('Crafting Elegance',280,182);
-        x.fillStyle='#e9c6a8';x.font=`500 24px ${MP}`;x.fillText('HANDCRAFTED  JEWELLERY',280,236);
-        x.fillStyle='#d8b394';x.font=`400 22px ${MP}`;x.fillText('Est. 2024',280,286);
-        return tex(c);
-      }
-      function signTex(){
-        const c=makeCanvas(1400,540),x=c.getContext('2d');x.clearRect(0,0,1400,540);x.textAlign='center';
-        const s1=fitFont(x,'House of Sharvi',1200,'700','italic');
-        x.shadowColor='rgba(226,164,131,.55)';x.shadowBlur=28;
-        x.fillStyle='#ffe4d2';x.font=`italic 700 ${s1}px ${PF}`;x.fillText('House of Sharvi',700,215);
-        x.shadowBlur=0;
-        x.strokeStyle='#c98a5f';x.lineWidth=3;x.beginPath();x.moveTo(430,280);x.lineTo(648,280);x.moveTo(752,280);x.lineTo(970,280);x.stroke();
-        x.fillStyle='#e2a483';x.beginPath();x.moveTo(700,267);x.lineTo(716,280);x.lineTo(700,293);x.lineTo(684,280);x.closePath();x.fill();
-        x.fillStyle='#e9cbb2';x.font=`italic 600 56px ${PF}`;x.fillText('Crafting Elegance',700,360);
-        x.fillStyle='#b9a496';x.font=`400 30px ${MP}`;x.fillText('HANDCRAFTED  ARTIFICIAL  JEWELLERY  ·  EST. 2024',700,432);
-        return tex(c);
-      }
-      function caseTex(title,lines,tag,price,accent){
-        const c=makeCanvas(512,720),x=c.getContext('2d');
-        const g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,'#241820');g.addColorStop(1,'#160f13');x.fillStyle=g;x.fillRect(0,0,512,720);
-        x.strokeStyle=accent;x.lineWidth=6;x.strokeRect(22,22,468,676);
-        x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;x.strokeRect(40,40,432,640);
-        x.fillStyle=accent;x.font=`600 26px ${PF}`;x.textAlign='left';x.fillText(tag,52,104);
-        x.fillStyle='#f7efe8';x.font=`700 66px ${PF}`;
-        title.split('\n').forEach((ln,i)=>x.fillText(ln,52,196+i*70));
-        x.fillStyle='#c3b5ac';x.font=`300 26px ${MP}`;
-        let yy=196+title.split('\n').length*70+20;
-        lines.forEach(ln=>{x.fillText('•  '+ln,52,yy);yy+=44;});
-        x.fillStyle=accent;x.font=`italic 600 44px ${PF}`;x.fillText(price,52,636);
-        x.strokeStyle='rgba(226,164,131,.3)';x.lineWidth=2;x.beginPath();x.moveTo(52,660);x.lineTo(460,660);x.stroke();
-        x.fillStyle='#e9cbb2';x.font=`600 22px ${PF}`;x.fillText('HOUSE OF SHARVI',52,692);
-        return tex(c);
-      }
+      // soft ground
+      const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0xf5ece1,metalness:0,roughness:.85}));ground.rotation.x=-Math.PI/2;ground.position.y=0;scene.add(ground);
 
-      const building=new THREE.Group();scene.add(building);
-
-      // ---- BOUTIQUE FACADE (facing +Z, doorway hole) ----
-      const facadeL=new THREE.Mesh(new THREE.BoxGeometry(8,14,1),marbleWall);facadeL.position.set(-6,7,0);building.add(facadeL);
-      const facadeR=new THREE.Mesh(new THREE.BoxGeometry(8,14,1),marbleWall);facadeR.position.set(6,7,0);building.add(facadeR);
-      const facadeTop=new THREE.Mesh(new THREE.BoxGeometry(4,8.8,1),marbleWall);facadeTop.position.set(0,9.6,0);building.add(facadeTop);
-      const plinth=new THREE.Mesh(new THREE.BoxGeometry(20.4,0.6,1.4),marbleTrim);plinth.position.set(0,0.3,0.2);building.add(plinth);
-      const cornice=new THREE.Mesh(new THREE.BoxGeometry(21,1,1.6),marbleTrim);cornice.position.set(0,13.6,0.3);building.add(cornice);
-      const corniceGold=new THREE.Mesh(new THREE.BoxGeometry(21,0.4,2),roseGold);corniceGold.position.set(0,13,0.5);building.add(corniceGold);
-      // display windows (glowing showcases with sparkle)
-      function displayWin(px,py,w,h){
-        const frame=new THREE.Mesh(new THREE.BoxGeometry(w+0.4,h+0.4,0.3),roseGold);frame.position.set(px,py,0.5);building.add(frame);
-        const glass=new THREE.Mesh(new THREE.PlaneGeometry(w,h),displayGlass);glass.position.set(px,py,0.7);building.add(glass);
-        // sparkle dots (jewellery glinting)
-        for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.06,8,8),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffe0c0,emissiveIntensity:3}));s.position.set(px+(Math.random()-.5)*(w-0.4),py+(Math.random()-.5)*(h-0.6),0.75);building.add(s);}
-      }
-      [-7.2,-4.8,4.8,7.2].forEach(px=>{displayWin(px,5.2,1.6,3.2);displayWin(px,9.6,1.6,2.4);});
-      [-1.7,1.7].forEach(px=>displayWin(px,9.6,1.4,2.4));
-      // pilasters flanking entrance
-      [-3.1,3.1].forEach(px=>{const col=new THREE.Mesh(new THREE.BoxGeometry(0.7,7.4,0.7),marbleTrim);col.position.set(px,3.9,1.0);building.add(col);const cap=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.4,0.9),roseGold);cap.position.set(px,7.7,1.0);building.add(cap);});
-      // lintel + illuminated brand band (modest)
-      const lintel=new THREE.Mesh(new THREE.BoxGeometry(7,0.7,1.4),marbleTrim);lintel.position.set(0,7.8,1);building.add(lintel);
-      const bandTxt=(()=>{const c=makeCanvas(1024,150),x=c.getContext('2d');x.clearRect(0,0,1024,150);x.textAlign='center';x.fillStyle='#ffe0cc';x.font="600 60px 'Playfair Display', Georgia, serif";x.fillText('HOUSE  OF  SHARVI',512,96);return tex(c);})();
-      const bandMesh=new THREE.Mesh(new THREE.PlaneGeometry(6.2,0.72),new THREE.MeshStandardMaterial({map:bandTxt,transparent:true,emissive:0x4a2818,emissiveIntensity:.75,roughness:.5}));bandMesh.position.set(0,7.8,1.78);building.add(bandMesh);
-      // brass plaque
-      const plaque=new THREE.Mesh(new THREE.BoxGeometry(2.5,1.6,0.12),new THREE.MeshStandardMaterial({map:plaqueTex(),metalness:.7,roughness:.35,emissive:0x2a1408,emissiveIntensity:.35}));plaque.position.set(4.7,3.4,0.9);plaque.rotation.y=-0.28;building.add(plaque);
-
-      // ---- GRAND DOORS ----
-      const doorL=new THREE.Group();doorL.position.set(-1.7,0,0.75);
-      const panelL=new THREE.Mesh(new THREE.BoxGeometry(1.6,4.6,0.14),doorGlass);panelL.position.set(0.8,2.3,0);doorL.add(panelL);
-      const barsL=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.1,0.16),roseGold);barsL.position.set(0.8,2.3,0.02);doorL.add(barsL);
-      const handleL=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.4,12),roseGold);handleL.position.set(1.45,2.3,0.12);doorL.add(handleL);
-      building.add(doorL);
-      const doorR=new THREE.Group();doorR.position.set(1.7,0,0.75);
-      const panelR=new THREE.Mesh(new THREE.BoxGeometry(1.6,4.6,0.14),doorGlass);panelR.position.set(-0.8,2.3,0);doorR.add(panelR);
-      const barsR=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.1,0.16),roseGold);barsR.position.set(-0.8,2.3,0.02);doorR.add(barsR);
-      const handleR=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.4,12),roseGold);handleR.position.set(-1.45,2.3,0.12);doorR.add(handleR);
-      building.add(doorR);
-      const archTop=new THREE.Mesh(new THREE.BoxGeometry(3.8,0.4,0.6),roseGold);archTop.position.set(0,4.8,0.75);building.add(archTop);
-
-      // ---- STREET ATMOSPHERE ----
-      const glowTex=(()=>{const c=makeCanvas(128,128),x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,216,180,.95)');g.addColorStop(.3,'rgba(226,164,131,.5)');g.addColorStop(1,'rgba(226,164,131,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
-      function lampPost(px,pz,withLight){
-        const post=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.14,5.2,14),marbleTrim);post.position.set(px,2.6,pz);scene.add(post);
-        const lantern=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.75,0.55),new THREE.MeshStandardMaterial({color:0xffe0c0,emissive:0xffbe86,emissiveIntensity:2.6,roughness:.4}));lantern.position.set(px,5.45,pz);scene.add(lantern);
-        const cap=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.42,4),roseGold);cap.position.set(px,5.95,pz);cap.rotation.y=Math.PI/4;scene.add(cap);
-        const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(4.4,4.4,1);halo.position.set(px,5.45,pz);scene.add(halo);
-        if(withLight){const lp=new THREE.PointLight(0xffb886,46,24);lp.position.set(px,5.3,pz);scene.add(lp);}
-      }
-      lampPost(-8,6.5,true);lampPost(8,6.5,true);lampPost(-11,16,false);lampPost(11,16,false);
-      const street=new THREE.Mesh(new THREE.PlaneGeometry(140,150),new THREE.MeshStandardMaterial({color:0x0d0810,metalness:.6,roughness:.28,envMapIntensity:1.4}));street.rotation.x=-Math.PI/2;street.position.set(0,-0.05,48);scene.add(street);
-      const pavement=new THREE.Mesh(new THREE.BoxGeometry(72,0.4,9),new THREE.MeshStandardMaterial({color:0x1a121c,roughness:.85}));pavement.position.set(0,0.18,8);scene.add(pavement);
-      function terraceTex(rows){const c=makeCanvas(256,512),x=c.getContext('2d');x.fillStyle='#191220';x.fillRect(0,0,256,512);const cols=2,mx=26,my=24,gw=(256-mx*2)/cols,gh=(512-my*2)/rows;for(let r=0;r<rows;r++)for(let cc=0;cc<cols;cc++){const lit=Math.random()<0.5;x.fillStyle=lit?`rgba(255,${(196+Math.random()*40)|0},${(150+Math.random()*40)|0},1)`:'#120c18';x.fillRect(mx+cc*gw+5,my+r*gh+6,gw-10,gh-15);}return tex(c);}
-      function neighbour(side,i){const w=6.6,h=12+((i*3)%5),z=-i*1.3,x=side*(12.8+i*6.9);const t=terraceTex(Math.max(3,Math.round(h/3)));const front=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.8,roughness:.78});const wallM=new THREE.MeshStandardMaterial({color:0x171020,roughness:.85});const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,8),[wallM,wallM,wallM,wallM,front,wallM]);b.position.set(x,h/2,z);scene.add(b);const corn=new THREE.Mesh(new THREE.BoxGeometry(w+0.5,0.5,8.4),marbleTrim);corn.position.set(x,h+0.1,z);scene.add(corn);}
-      for(let i=0;i<4;i++){neighbour(-1,i);neighbour(1,i);}
-      for(let rx=-8;rx<=8;rx+=0.62){if(Math.abs(rx)<2.6)continue;const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,1.5,8),roseGold);bar.position.set(rx,0.95,3.9);scene.add(bar);}
-      [-5.3,5.3].forEach(rx=>{const railTop=new THREE.Mesh(new THREE.BoxGeometry(5.6,0.08,0.08),roseGold);railTop.position.set(rx,1.62,3.9);scene.add(railTop);});
-      const moonMesh=new THREE.Mesh(new THREE.SphereGeometry(3,32,32),new THREE.MeshStandardMaterial({color:0xffe0e6,emissive:0xffd6dc,emissiveIntensity:1.5,roughness:1,fog:false}));moonMesh.position.set(-24,33,-16);scene.add(moonMesh);
-      const moonHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.8}));moonHalo.scale.set(24,24,1);moonHalo.position.copy(moonMesh.position);scene.add(moonHalo);
-      const starN=mobile?120:340,stp=new Float32Array(starN*3);for(let i=0;i<starN;i++){stp[i*3]=(Math.random()-.5)*170;stp[i*3+1]=18+Math.random()*55;stp[i*3+2]=-10-Math.random()*90;}const stg=new THREE.BufferGeometry();stg.setAttribute('position',new THREE.BufferAttribute(stp,3));scene.add(new THREE.Points(stg,new THREE.PointsMaterial({color:0xf0dce6,size:0.34,transparent:true,opacity:.85,depthWrite:false,fog:false})));
-
-      // ---- INTERIOR ATELIER ----
-      const interior=new THREE.Group();scene.add(interior);
-      const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,80),marbleFloor);floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-35);interior.add(floor);
-      const runner=new THREE.Mesh(new THREE.PlaneGeometry(2.4,80),new THREE.MeshStandardMaterial({color:0x2a1a12,metalness:.4,roughness:.3,emissive:0x1a0e08,emissiveIntensity:.2}));runner.rotation.x=-Math.PI/2;runner.position.set(0,0.01,-35);interior.add(runner);
-      const ceil=new THREE.Mesh(new THREE.PlaneGeometry(12,80),marbleWall);ceil.rotation.x=Math.PI/2;ceil.position.set(0,7,-35);interior.add(ceil);
-      const wallL=new THREE.Mesh(new THREE.PlaneGeometry(80,7),marbleWall);wallL.rotation.y=Math.PI/2;wallL.position.set(-6,3.5,-35);interior.add(wallL);
-      const wallR=new THREE.Mesh(new THREE.PlaneGeometry(80,7),marbleWall);wallR.rotation.y=-Math.PI/2;wallR.position.set(6,3.5,-35);interior.add(wallR);
-      for(let z=-8;z>-56;z-=6){const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.08,16),new THREE.MeshStandardMaterial({color:0xffe6cd,emissive:0xffcf9e,emissiveIntensity:2}));disc.position.set(0,6.9,z);interior.add(disc);}
-      for(let z=-10;z>-56;z-=15){const dl=new THREE.PointLight(0xffdcb8,30,20);dl.position.set(0,6.4,z);interior.add(dl);}
-
-      // hanging name sign
-      const signImg=signTex();
-      const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(7.2,2.78),new THREE.MeshStandardMaterial({map:signImg,transparent:true,emissive:0xffffff,emissiveMap:signImg,emissiveIntensity:1.25,roughness:.5}));signMesh.position.set(0,5.2,-13.4);interior.add(signMesh);
-      const signPanel=new THREE.Mesh(new THREE.BoxGeometry(7.7,3.15,0.22),new THREE.MeshStandardMaterial({color:0x160f13,roughness:.55,metalness:.2}));signPanel.position.set(0,5.2,-13.66);interior.add(signPanel);
-      const signFrame=new THREE.Mesh(new THREE.BoxGeometry(8.1,3.5,0.14),roseGold);signFrame.position.set(0,5.2,-13.8);interior.add(signFrame);
-      [-2.8,2.8].forEach(rx=>{const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.5,8),roseGold);rod.position.set(rx,6.75,-13.5);interior.add(rod);});
-      const signGlow=new THREE.PointLight(0xe2a483,40,18);signGlow.position.set(0,5.1,-11.6);interior.add(signGlow);
-
-      // floaters
-      const floaters=[];
+      const floaters=[],spinners=[];
       function floaty(m,amp,spd){m.userData={baseY:m.position.y,amp,spd,phase:Math.random()*6.28};floaters.push(m);}
 
-      // jewel props
-      function gemProp(x,y,z,s,color){const m=new THREE.Mesh(new THREE.OctahedronGeometry(s,0),gemMat.clone());m.material.color=new THREE.Color(color);m.position.set(x,y,z);interior.add(m);floaty(m,0.22,0.9);return m;}
-      function pearlStrand(x,y,z){const g=new THREE.Group();for(let i=0;i<9;i++){const a=(i/8-0.5)*Math.PI;const p=new THREE.Mesh(new THREE.SphereGeometry(0.16,20,20),pearlMat);p.position.set(Math.sin(a)*0.9,-Math.cos(a)*0.5+0.4,0);g.add(p);}g.position.set(x,y,z);interior.add(g);floaty(g,0.24,0.7);return g;}
-      function ringProp(x,y,z){const g=new THREE.Group();const band=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.08,20,48),roseGoldGlow);g.add(band);const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.24,0),gemMat);gem.position.y=0.5;g.add(gem);g.position.set(x,y,z);g.rotation.x=0.5;interior.add(g);floaty(g,0.2,0.8);return g;}
-
-      // wall display cases
-      function displayCase(side,z,title,lines,tag,price,accent,propKind,propColor){
-        const g=new THREE.Group();const x=side*5.8;g.position.set(x,3,z);g.rotation.y=side<0?Math.PI/2:-Math.PI/2;
-        const back=new THREE.Mesh(new THREE.BoxGeometry(3.4,4.6,0.16),new THREE.MeshStandardMaterial({color:0x150e12,roughness:.6,metalness:.1}));g.add(back);
-        const frame=new THREE.Mesh(new THREE.BoxGeometry(3.55,4.75,0.1),roseGold);frame.position.z=-0.05;g.add(frame);
-        const face=new THREE.Mesh(new THREE.PlaneGeometry(3.05,4.3),new THREE.MeshStandardMaterial({map:caseTex(title,lines,tag,price,accent),roughness:.5,metalness:.05,emissive:0x241812,emissiveIntensity:.28}));face.position.z=0.1;g.add(face);
-        interior.add(g);
-        const sp=new THREE.PointLight(0xffdcb8,12,10);sp.position.set(x-side*1.5,5.4,z);interior.add(sp);
-        // floating jewel prop in front of the case, toward corridor
-        const propX=side*4.2,propY=3.2,propZ=z;
-        if(propKind==='gem')gemProp(propX,propY,propZ,0.5,propColor);
-        else if(propKind==='pearls')pearlStrand(propX,propY,propZ);
-        else ringProp(propX,propY,propZ);
-        // a couple of small floating pearls near the case
-        for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(0.1,16,16),pearlMat);p.position.set(propX+(Math.random()-.5)*1.4,propY+0.8+Math.random()*1,propZ+(Math.random()-.5)*1.4);interior.add(p);floaty(p,0.3,1.1);}
-        return g;
+      // pedestal helper
+      function pedestal(x,z){
+        const g=new THREE.Group();g.position.set(x,0,z);
+        const col=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.72,2.0,48),marble);col.position.y=1.0;g.add(col);
+        const top=new THREE.Mesh(new THREE.CylinderGeometry(0.66,0.66,0.12,48),marble);top.position.y=2.06;g.add(top);
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.02,16,60),gold);ring.rotation.x=Math.PI/2;ring.position.y=2.13;g.add(ring);
+        scene.add(g);contactShadow(x,z,2.6);return g;
       }
-      displayCase(-1,-20,'Pearl\nDrops',['Gulnaar pearl drops','Ruhani chandbaali','Light & elegant'],'Earrings','from ₹1,299','#e2a483','gem','#ffd0dc');
-      displayCase(1,-30,'Statement\nHaars',['Noor kundan haar','Aabha celestial set','Made to be remembered'],'Necklaces','from ₹2,899','#f0cba0','pearls','#fff4ea');
-      displayCase(-1,-40,'Bracelets\n& Kadas',['Meher crystal kada','Adjustable fit','Everyday sparkle'],'Bracelets','from ₹1,599','#e0a17f','ring','#ffe0d0');
-      displayCase(1,-48,'Rings &\nSets',['Sitara cocktail ring','Noorie stackables','Gift-ready sets'],'Rings & Sets','from ₹999','#e9b6c4','gem','#ffd8e8');
 
-      const endGlow=new THREE.PointLight(0xffb886,40,26);endGlow.position.set(0,3,-58);interior.add(endGlow);
+      // jewellery builders (3D)
+      function ringPiece(color,gem){const g=new THREE.Group();const band=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.075,24,60),color==='gold'?gold:roseGold);g.add(band);const claw=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,0.16,16),color==='gold'?gold:roseGold);claw.position.y=0.5;g.add(claw);const stone=new THREE.Mesh(new THREE.OctahedronGeometry(0.22,0),gem);stone.position.y=0.66;g.add(stone);spinners.push({o:g,s:0.5});return g;}
+      function earringPair(color){const g=new THREE.Group();[-0.32,0.32].forEach(dx=>{const hook=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.02,12,32,Math.PI*1.4),roseGold);hook.position.set(dx,0.55,0);g.add(hook);const wire=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.5,8),roseGold);wire.position.set(dx,0.28,0);g.add(wire);const drop=new THREE.Mesh(new THREE.SphereGeometry(0.15,24,24),pearlMat);drop.position.set(dx,0.02,0);drop.scale.y=1.25;g.add(drop);const cap=new THREE.Mesh(new THREE.OctahedronGeometry(0.07,0),gemPink);cap.position.set(dx,0.2,0);g.add(cap);});spinners.push({o:g,s:0.3});return g;}
+      function bangle(color){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.09,24,80),roseGold);b.rotation.x=Math.PI*0.42;g.add(b);for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const s=new THREE.Mesh(new THREE.OctahedronGeometry(0.06,0),gemClear);s.position.set(Math.cos(a)*0.55,Math.sin(a)*0.2,Math.sin(a)*0.52);g.add(s);}spinners.push({o:g,s:0.4});return g;}
+      // necklace as an arc of pearls (used for making + bust)
+      function necklacePearls(count,radius){const arr=[];for(let i=0;i<count;i++){const t=(i/(count-1)-0.5);const p=new THREE.Mesh(new THREE.SphereGeometry(0.07+ (Math.abs(t)<0.12?0.03:0),20,20),pearlMat);arr.push({mesh:p,t});}return arr;}
 
-      // gold dust particles inside
-      const N=mobile?220:520,pos=new Float32Array(N*3);
-      for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*11;pos[i*3+1]=Math.random()*6.5;pos[i*3+2]=-Math.random()*60+2;}
-      const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-      const dust=(()=>{const c=makeCanvas(64,64),x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,226,200,1)');gr.addColorStop(.4,'rgba(226,164,131,.5)');gr.addColorStop(1,'rgba(226,164,131,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
-      const particles=new THREE.Points(pg,new THREE.PointsMaterial({size:0.1,map:dust,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));
-      scene.add(particles);
+      // ---- STATIONS ----
+      // S0 hero ring
+      pedestal(0,-2);const heroRing=ringPiece('rose',gemPink);heroRing.position.set(0,2.7,-2);heroRing.scale.set(1.35,1.35,1.35);scene.add(heroRing);floaty(heroRing,0.12,0.7);
 
+      // S1 making: idea — a glowing wire outline (thin torus) forming
+      pedestal(-1,-15);const wireRing=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.02,16,80),new THREE.MeshStandardMaterial({color:0xdca384,metalness:1,roughness:.3,emissive:0xc07a56,emissiveIntensity:.5}));wireRing.position.set(-1,2.8,-15);scene.add(wireRing);floaty(wireRing,0.12,0.6);spinners.push({o:wireRing,s:0.6});
+      // little floating sketch tools (thin bars)
+      for(let i=0;i<4;i++){const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.015,0.5,8),gold);bar.position.set(-1+(Math.random()-.5)*1.6,2.4+Math.random()*1.2,-15+(Math.random()-.5)*1.4);bar.rotation.z=Math.random()*3;scene.add(bar);floaty(bar,0.2,0.9);}
+
+      // S2 making: shaped — a solid band being formed, with floating metal bits
+      pedestal(1,-27);const band=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.085,24,60),roseGold);band.position.set(1,2.8,-27);scene.add(band);floaty(band,0.12,0.6);spinners.push({o:band,s:0.5});
+      for(let i=0;i<6;i++){const bit=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.05,0.05),gold);bit.position.set(1+(Math.random()-.5)*1.8,2.3+Math.random()*1.4,-27+(Math.random()-.5)*1.6);scene.add(bit);floaty(bit,0.25,1.1);spinners.push({o:bit,s:1.2});}
+
+      // S3 making: set — necklace assembling (scroll-driven)
+      const makeGroup=new THREE.Group();makeGroup.position.set(0,2.5,-40);scene.add(makeGroup);
+      const makePearls=necklacePearls(mobile?15:21,1.5);
+      makePearls.forEach(pp=>{
+        pp.start=new THREE.Vector3((Math.random()-.5)*4,(Math.random()-.5)*3+0.5,(Math.random()-.5)*3);
+        const ang=pp.t*Math.PI*1.15; pp.end=new THREE.Vector3(Math.sin(ang)*1.5,-Math.cos(ang)*0.9+0.6,0);
+        pp.mesh.position.copy(pp.start);makeGroup.add(pp.mesh);
+      });
+      const pendant=new THREE.Mesh(new THREE.OctahedronGeometry(0.16,0),gemPink);makeGroup.add(pendant);
+
+      // S4 earrings
+      pedestal(-1,-51);const drops=earringPair('rose');drops.position.set(-1,2.8,-51);drops.scale.set(1.5,1.5,1.5);scene.add(drops);floaty(drops,0.14,0.7);
+
+      // S5 necklace on a display bust
+      const bustGroup=new THREE.Group();bustGroup.position.set(1,0,-63);scene.add(bustGroup);
+      const bustProfile=[[0.02,0],[0.7,0.05],[0.74,0.35],[0.34,0.62],[0.5,1.15],[0.74,1.75],[0.6,2.15],[0.32,2.62],[0.28,3.0],[0.02,3.05]].map(p=>new THREE.Vector2(p[0],p[1]));
+      const bust=new THREE.Mesh(new THREE.LatheGeometry(bustProfile,48),porcelain);bustGroup.add(bust);
+      contactShadow(1,-63,2.2);
+      // draped necklace on bust
+      const draped=necklacePearls(mobile?15:21,1);
+      draped.forEach(pp=>{const ang=pp.t*Math.PI*1.1;pp.mesh.position.set(Math.sin(ang)*0.5,2.35-Math.abs(Math.cos(ang))*0.35,0.28+Math.abs(Math.sin(ang))*0.06);bustGroup.add(pp.mesh);});
+      const bustPendant=new THREE.Mesh(new THREE.OctahedronGeometry(0.12,0),gemPink);bustPendant.position.set(0,1.95,0.34);bustGroup.add(bustPendant);
+      floaty(bustGroup,0.05,0.4);
+
+      // S6 bangle
+      pedestal(-1,-75);const kada=bangle('rose');kada.position.set(-1,2.8,-75);kada.scale.set(1.4,1.4,1.4);scene.add(kada);floaty(kada,0.13,0.6);
+
+      // S7 ring
+      pedestal(1,-87);const ring2=ringPiece('rose',gemClear);ring2.position.set(1,2.75,-87);ring2.scale.set(1.5,1.5,1.5);scene.add(ring2);floaty(ring2,0.12,0.7);
+
+      // ---- floating ambience: pearls + petals + soft bokeh ----
+      const petalTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#f3c9c2';x.beginPath();x.ellipse(32,32,18,28,0,0,7);x.fill();return new THREE.CanvasTexture(c);})();
+      const ambient=new THREE.Group();scene.add(ambient);
+      const AMB=mobile?40:90;
+      for(let i=0;i<AMB;i++){
+        const z=-Math.random()*95+6;
+        if(i%2===0){const p=new THREE.Mesh(new THREE.SphereGeometry(0.05+Math.random()*0.04,16,16),pearlMat);p.position.set((Math.random()-.5)*14,Math.random()*6+0.4,z);ambient.add(p);floaty(p,0.4+Math.random()*0.4,0.5+Math.random());}
+        else{const pt=new THREE.Mesh(new THREE.PlaneGeometry(0.22,0.34),petalMat);pt.position.set((Math.random()-.5)*15,Math.random()*6+0.4,z);pt.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);ambient.add(pt);floaty(pt,0.5+Math.random()*0.5,0.4+Math.random());pt.userData.tumble=(Math.random()-.5)*0.6;spinners.push({o:pt,s:pt.userData.tumble});}
+      }
+      // soft bokeh sprites
+      const bokehTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,228,.9)');g.addColorStop(.5,'rgba(247,214,200,.4)');g.addColorStop(1,'rgba(247,214,200,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+      for(let i=0;i<(mobile?8:16);i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:bokehTex,transparent:true,depthWrite:false,opacity:.5}));const sc=1.5+Math.random()*3;s.scale.set(sc,sc,1);s.position.set((Math.random()-.5)*16,Math.random()*6+1,-Math.random()*90+4);ambient.add(s);floaty(s,0.6,0.3+Math.random()*0.4);}
+
+      // post-processing — very gentle bloom for gem sparkle (light theme)
       const composer=new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene,camera));
-      if(!mobile){composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.62,0.6,0.82));}
+      if(!mobile){composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.28,0.5,0.9));}
       composer.addPass(new OutputPass());
 
+      // camera keyframes (gentle gallery dolly, alternating to face pedestals)
       const K=[
-        {p:[0,4.4,25],l:[0,6,0]},
-        {p:[0,3.4,13],l:[0,4.4,0]},
-        {p:[0,2.9,4.5],l:[0,3.4,-9]},
-        {p:[0,3.1,-7],l:[0,5.0,-13.4]},
-        {p:[0.6,2.6,-16],l:[-5,3,-21]},
-        {p:[-0.6,2.6,-26],l:[5,3,-30]},
-        {p:[0.6,2.6,-36],l:[-5,3,-40]},
-        {p:[-0.6,2.6,-43],l:[5,3,-48]},
-        {p:[0,2.7,-52],l:[0,2.8,-62]}
+        {p:[0,2.6,9],l:[0,2.4,-2]},
+        {p:[1.4,2.5,-7],l:[-1,2.6,-15]},
+        {p:[-1.4,2.5,-19],l:[1,2.6,-27]},
+        {p:[0,2.7,-31],l:[0,2.5,-40]},
+        {p:[1.4,2.4,-43],l:[-1,2.6,-51]},
+        {p:[-1.4,2.7,-55],l:[1,2.1,-63]},
+        {p:[1.4,2.4,-67],l:[-1,2.6,-75]},
+        {p:[-1.4,2.5,-79],l:[1,2.6,-87]},
+        {p:[0,2.8,-92],l:[0,2.4,-101]}
       ].map(k=>({p:new THREE.Vector3(...k.p),l:new THREE.Vector3(...k.l)}));
       const smooth=t=>t*t*(3-2*t);
       const tmpP=new THREE.Vector3(),tmpL=new THREE.Vector3();
@@ -507,6 +418,7 @@
       } else {
         addEventListener('scroll',()=>{const j=document.querySelector('.journey');const r=j.getBoundingClientRect();const h=j.offsetHeight-innerHeight;target=Math.min(1,Math.max(0,-r.top/h));prog.style.height=(target*100)+'%';});
       }
+      const clamp01=v=>Math.max(0,Math.min(1,v));
 
       const clock=new THREE.Clock();let started=false;
       function frame(){
@@ -514,14 +426,20 @@
         cur+=(target-cur)*0.05;
         sample(cur);
         basePos.lerp(tmpP,0.1);
-        camera.position.set(basePos.x+Math.sin(t*0.4)*0.06,basePos.y+Math.sin(t*0.55)*0.05,basePos.z);
+        camera.position.set(basePos.x+Math.sin(t*0.4)*0.05,basePos.y+Math.sin(t*0.55)*0.04,basePos.z);
         curLook.lerp(tmpL,0.1);camera.lookAt(curLook);
-        const open=Math.max(0,Math.min(1,(cur-0.14)/0.14));const a=smooth(open)*1.28;
-        doorL.rotation.y=a;doorR.rotation.y=-a;
-        floaters.forEach(m=>{m.position.y=m.userData.baseY+Math.sin(t*m.userData.spd+m.userData.phase)*m.userData.amp;m.rotation.y+=0.5*dt;});
-        particles.rotation.y=t*0.01;
-        signMesh.material.emissiveIntensity=1.1+Math.sin(t*1.5)*0.12;
-        caps.forEach(c=>{const at=parseFloat(c.dataset.at);const d=Math.abs(cur-at);const o=Math.max(0,1-d/0.08);c.style.opacity=o;c.style.transform=`translate(-50%,${-50-(cur-at)*90}%)`;});
+        // floaters + spinners
+        floaters.forEach(m=>{m.position.y=m.userData.baseY+Math.sin(t*m.userData.spd+m.userData.phase)*m.userData.amp;});
+        spinners.forEach(s=>{s.o.rotation.y+=s.s*dt;});
+        heroRing.rotation.y=t*0.5;
+        // necklace assembly (scroll-driven) over cur 0.30..0.42
+        const asm=smooth(clamp01((cur-0.30)/0.12));
+        makePearls.forEach((pp,i)=>{const d=asm - i*0.008;const k=clamp01(d);pp.mesh.position.lerpVectors(pp.start,pp.end,smooth(k));});
+        pendant.position.set(0,-0.9*asm+0.0,0);pendant.visible=asm>0.5;pendant.rotation.y=t;
+        makeGroup.rotation.y=Math.sin(t*0.3)*0.15;
+        bustGroup.rotation.y=Math.sin(t*0.25)*0.25;
+        // captions by proximity
+        caps.forEach(c=>{const at=parseFloat(c.dataset.at);const d=Math.abs(cur-at);const o=Math.max(0,1-d/0.075);c.style.opacity=o;const dir=c.classList.contains('mid')?0:(c.classList.contains('side-r')?1:-1);c.style.transform=(c.classList.contains('mid')?'translateX(-50%)':'')+` translateY(${-(cur-at)*80}px)`;});
         composer.render();
         if(!started){started=true;canvas.style.opacity=1;loaderEl.classList.add('hide');topbar.classList.add('show');}
         requestAnimationFrame(frame);
