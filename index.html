@@ -9,128 +9,100 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     :root{
       color-scheme:dark;
-      --bg:#070a12;--bg2:#0b1020;
-      --gold:#e4bd63;--gold-light:#f7e2a6;--gold-deep:#b1832f;
-      --blue:#4b7bd6;--blue-soft:#8fb0e8;
-      --cream:#f6f2e8;--muted:#9aa1b2;--line:rgba(233,214,165,.15);
+      --bg:#070a12;--gold:#e4bd63;--gold-light:#f7e2a6;--gold-deep:#b1832f;
+      --blue:#4b7bd6;--blue-soft:#8fb0e8;--cream:#f6f2e8;--muted:#9aa1b2;--line:rgba(233,214,165,.15);
       --serif:'Cormorant Garamond',Georgia,serif;
       font-family:'Manrope',sans-serif;color:var(--cream);background:var(--bg);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:auto}
     body{margin:0;min-width:320px;overflow-x:hidden;background:var(--bg)}
-    a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}svg{display:block}
-    .site{position:relative;isolation:isolate}
-    /* ambience */
-    .webgl{position:fixed;inset:0;z-index:-6;width:100%;height:100%;pointer-events:none}
-    .sky{position:fixed;inset:0;z-index:-7;pointer-events:none;background:radial-gradient(120% 90% at 50% -10%,#152039,transparent),radial-gradient(90% 70% at 50% 4%,rgba(228,189,99,.14),transparent 55%),linear-gradient(180deg,#0b1122 0%,#080b14 45%,#06080f 100%)}
-    .grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.045;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-    .beam{position:fixed;z-index:-5;left:50%;top:-25%;width:70vw;height:110vh;transform:translateX(-50%) rotate(9deg);pointer-events:none;opacity:.5;background:conic-gradient(from 170deg at 50% 0,transparent,rgba(244,206,110,.1),transparent 40%);filter:blur(20px);animation:beamSway 12s ease-in-out infinite alternate}
-    .vignette{position:fixed;inset:0;z-index:28;pointer-events:none;box-shadow:inset 0 0 240px 40px rgba(0,0,0,.6)}
+    a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+    .webgl{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease}
+    .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 260px 50px rgba(0,0,0,.65)}
 
     /* top bar */
-    .topbar{position:fixed;z-index:60;top:20px;left:50%;width:min(1300px,calc(100% - 40px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between}
+    .topbar{position:fixed;z-index:40;top:20px;left:50%;width:min(1300px,calc(100% - 40px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between}
     .wordmark{display:flex;align-items:center;gap:12px}
     .tiny-mark{width:48px;height:48px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
     .wordmark span{display:grid;gap:3px}
-    .wordmark strong{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1;color:var(--gold-light);letter-spacing:.01em}
+    .wordmark strong{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1;color:var(--gold-light)}
     .wordmark small{color:var(--muted);font-size:7.5px;letter-spacing:.26em;text-transform:uppercase}
     .top-actions{display:flex;align-items:center;gap:14px}
     .top-phone{color:#b6bccb;font-size:11px}.top-phone b{color:var(--gold-light);font-weight:600}
-    .top-cta{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;color:#07130b;font-size:10px;font-weight:700;letter-spacing:.02em;background:linear-gradient(135deg,#9ff5bd,#3fc873);border-radius:99px;box-shadow:0 10px 30px rgba(63,200,115,.25)}
+    .top-cta{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;color:#07130b;font-size:10px;font-weight:700;background:linear-gradient(135deg,#9ff5bd,#3fc873);border-radius:99px;box-shadow:0 10px 30px rgba(63,200,115,.25)}
 
-    .progress{position:fixed;z-index:55;right:22px;top:50%;height:120px;width:2px;border-radius:2px;background:rgba(255,255,255,.08);transform:translateY(-50%)}
+    .progress{position:fixed;z-index:40;right:22px;top:50%;height:120px;width:2px;border-radius:2px;background:rgba(255,255,255,.08);transform:translateY(-50%)}
     .progress span{display:block;width:100%;height:0;border-radius:2px;background:linear-gradient(var(--gold-light),var(--gold),var(--blue));box-shadow:0 0 14px var(--gold)}
 
-    /* cinematic stage */
-    .cinema{position:relative;height:720vh}
-    .stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;perspective:1600px;transform-style:preserve-3d}
-    .stage-inner{position:absolute;inset:0;transform-style:preserve-3d}
-
-    .intro{position:absolute;z-index:8;left:50%;top:50%;width:min(880px,90vw);text-align:center;transform:translate(-50%,-50%)}
-    .intro .kicker{margin:0 0 20px;color:var(--gold-light);font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
-    .intro h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(58px,9vw,132px);line-height:.86;letter-spacing:-.03em}
-    .intro h1 em{font-style:italic;color:var(--gold);display:block}
-    .intro p{max-width:520px;margin:24px auto 0;color:#a7adbd;font-size:14px;font-weight:300;line-height:1.8}
-
-    /* office scene */
-    .office-rig{position:absolute;z-index:5;left:50%;top:50%;width:min(1180px,94vw);aspect-ratio:16/10;transform:translate(-50%,-50%) translate3d(var(--ox,0px),var(--oy,0px),0);transform-style:preserve-3d}
-    .office{position:absolute;inset:0;transform-style:preserve-3d}
-    /* pre-paint hidden states to avoid flash before GSAP runs */
-    .cine .office-rig{opacity:0}.cine .fcard{opacity:0}.cine .caption{opacity:0}
-    .layer{position:absolute;inset:0;will-change:transform}
-    .layer svg{width:100%;height:100%;overflow:visible}
-    .layer.back{transform:translateZ(-120px) scale(1.1)}
-    .layer.mid{transform:translateZ(0)}
-    .layer.fore{transform:translateZ(90px) scale(1.03)}
-
-    /* captions during scene */
-    .caption{position:absolute;z-index:9;left:50%;bottom:12%;width:min(700px,86vw);text-align:center;transform:translateX(-50%)}
-    .caption .kicker{margin:0 0 12px;color:var(--gold-light);font-size:9px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
-    .caption h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(38px,5vw,72px);line-height:.9;letter-spacing:-.03em}
-    .caption h2 em{font-style:italic;color:var(--gold)}
-    .caption p{max-width:460px;margin:14px auto 0;color:#a7adbd;font-size:12.5px;font-weight:300;line-height:1.7}
-
-    /* floating service cards (cinematic fan) */
-    .fan{position:absolute;z-index:7;inset:0;transform-style:preserve-3d}
-    .fcard{position:absolute;left:50%;top:50%;width:clamp(178px,15vw,236px);height:clamp(226px,19vw,300px);margin:calc(-1*clamp(113px,9.5vw,150px)) 0 0 calc(-1*clamp(89px,7.5vw,118px));will-change:transform,opacity}
-    .breath{width:100%;height:100%;animation:cardBreath var(--sp,5.6s) ease-in-out var(--dl,0s) infinite}
-    .tilt{--rx:0deg;--ry:0deg;width:100%;height:100%;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .2s ease-out;transform-style:preserve-3d}
-    .glass{position:relative;width:100%;height:100%;padding:16px;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 46%,rgba(75,123,214,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 60px rgba(0,0,0,.5),0 0 42px rgba(228,189,99,.06);backdrop-filter:blur(22px) saturate(135%)}
-    .glass:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(247,226,166,.5),transparent 30%,transparent 70%,rgba(143,176,232,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-    .glass:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(247,226,166,.2),transparent 36%);opacity:0;transition:opacity .3s}
-    .tilt:hover .glass:after{opacity:1}
-    .fc-top,.fc-icon,.fc-info,.fc-cta{position:relative;z-index:2}
-    .fc-top{display:flex;justify-content:space-between;align-items:center;color:#a49b8a;font-size:7px;letter-spacing:.16em;text-transform:uppercase}
-    .fc-top .num{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:0}
-    .fc-icon{height:50%;margin-top:6px;display:grid;place-items:center}
-    .fc-icon svg{width:78%;height:78%;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
-    .fc-info h3{margin:0;font-family:var(--serif);font-size:clamp(18px,1.6vw,25px);font-weight:600;line-height:1;color:var(--gold-light)}
-    .fc-info p{margin:5px 0 0;color:#8b90a0;font-size:8px;line-height:1.5}
-    .fc-cta{position:absolute;left:16px;right:16px;bottom:13px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;color:#b7bccb;font-size:8px;letter-spacing:.04em}
-    .fc-cta:hover{color:#fff}
-
-    .scroll-cue{position:absolute;z-index:11;left:50%;bottom:24px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:#6b7183;font-size:7px;letter-spacing:.24em;text-transform:uppercase}
+    /* scroll journey (drives 3D) */
+    .journey{position:relative;z-index:3;height:760vh;pointer-events:none}
+    /* pinned caption overlay */
+    .overlay{position:fixed;inset:0;z-index:5;pointer-events:none}
+    .cap{position:absolute;left:50%;top:50%;width:min(820px,88vw);transform:translate(-50%,-50%);text-align:center;opacity:0;will-change:opacity,transform}
+    .cap .kicker{margin:0 0 16px;color:var(--gold-light);font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+    .cap h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(56px,8.5vw,128px);line-height:.84;letter-spacing:-.03em}
+    .cap h1 em,.cap h2 em{font-style:italic;color:var(--gold)}
+    .cap h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,92px);line-height:.86;letter-spacing:-.03em}
+    .cap p{max-width:500px;margin:20px auto 0;color:#aeb4c4;font-size:14px;font-weight:300;line-height:1.8}
+    .cap .badge{display:inline-block;margin-top:18px;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04);color:var(--gold-light);font-size:10px;letter-spacing:.12em}
+    .scroll-cue{position:fixed;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:#6b7183;font-size:7px;letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s;pointer-events:none}
     .scroll-cue i{position:relative;width:1px;height:34px;overflow:hidden;background:rgba(255,255,255,.12)}
     .scroll-cue i:after{content:'';position:absolute;top:-100%;left:0;width:100%;height:55%;background:var(--gold);animation:scrollLine 1.8s ease-in-out infinite}
 
+    /* static fallback hero (no webgl / reduced motion) */
+    .static-hero{display:none;position:relative;z-index:3;min-height:100svh;padding:150px 22px 80px;place-items:center;text-align:center}
+    .no3d .static-hero,.rm .static-hero{display:grid}
+    .no3d .journey,.rm .journey{height:0}
+    .no3d .overlay,.rm .overlay,.no3d .scroll-cue,.rm .scroll-cue{display:none}
+    .no3d .webgl,.rm .webgl{opacity:0;pointer-events:none}
+    .static-hero h1{margin:0;font-family:var(--serif);font-size:clamp(58px,10vw,120px);font-weight:700;line-height:.85}
+    .static-hero h1 em{font-style:italic;color:var(--gold);display:block}
+    .static-hero p{max-width:520px;margin:22px auto 0;color:#aeb4c4;font-size:14px;line-height:1.8}
+
     /* content sections */
-    .sec{position:relative;z-index:2;width:min(1180px,calc(100% - 44px));margin:0 auto;padding:120px 0}
-    .sec-head{text-align:center;max-width:680px;margin:0 auto 60px}
+    .content{position:relative;z-index:3;background:linear-gradient(180deg,transparent,#070a12 8%,#070a12);margin-top:0}
+    .sec{width:min(1180px,calc(100% - 44px));margin:0 auto;padding:110px 0}
+    .sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
     .sec-head .kicker{color:var(--gold-light);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
-    .sec-head h2{margin:16px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.5vw,78px);line-height:.9;letter-spacing:-.03em}
+    .sec-head h2{margin:16px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.5vw,76px);line-height:.9;letter-spacing:-.03em}
     .sec-head h2 em{font-style:italic;color:var(--gold)}
     .sec-head p{margin:18px auto 0;color:var(--muted);font-size:14px;line-height:1.8;font-weight:300}
 
-    /* process timeline */
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
     .step{position:relative;padding:30px 24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(14px);overflow:hidden}
     .step:before{content:'';position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
     .step .n{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--gold);line-height:1}
-    .step h3{margin:14px 0 8px;font-family:var(--serif);font-size:23px;font-weight:600;color:var(--cream)}
+    .step h3{margin:14px 0 8px;font-family:var(--serif);font-size:23px;font-weight:600}
     .step p{margin:0;color:#8b90a0;font-size:11px;line-height:1.6}
     .step .glow{position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:var(--gold);filter:blur(60px);opacity:.1}
 
-    /* stats */
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
     .stat{text-align:center;padding:34px 16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.012));backdrop-filter:blur(14px)}
     .stat b{display:block;font-family:var(--serif);font-size:clamp(38px,4.5vw,60px);font-weight:600;color:var(--gold-light);line-height:1}
     .stat span{display:block;margin-top:10px;color:#8b90a0;font-size:10px;letter-spacing:.06em}
 
-    /* services detail grid */
     .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .svc-row{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.012));backdrop-filter:blur(12px);transition:transform .25s,border-color .25s}
     .svc-row:hover{transform:translateY(-4px);border-color:rgba(228,189,99,.35)}
     .svc-row .ic{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(228,189,99,.09)}
     .svc-row .ic svg{width:34px;height:34px}
-    .svc-row h4{margin:0;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--cream)}
+    .svc-row h4{margin:0;font-family:var(--serif);font-size:18px;font-weight:600}
     .svc-row p{margin:3px 0 0;color:#8b90a0;font-size:10px}
 
-    /* contact */
-    .contact{position:relative;z-index:2;padding:110px 22px 60px;background:radial-gradient(circle at 50% 10%,rgba(228,189,99,.1),transparent 40%)}
+    .contact{position:relative;z-index:3;padding:110px 22px 60px;background:radial-gradient(circle at 50% 10%,rgba(228,189,99,.1),transparent 40%),#070a12}
     .contact-inner{width:min(1120px,100%);margin:0 auto;text-align:center}
     .contact h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(44px,6vw,88px);line-height:.88;letter-spacing:-.03em}
     .contact h2 em{font-style:italic;color:var(--gold)}
@@ -138,274 +110,118 @@
     .cgrid{margin:48px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px}
     .ccard{padding:28px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(16px);text-align:left}
     .ccard .lbl{color:var(--gold);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
-    .ccard .v{margin-top:10px;font-family:var(--serif);font-size:20px;color:var(--cream)}
+    .ccard .v{margin-top:10px;font-family:var(--serif);font-size:20px}
     .ccard a.v{display:block}.ccard a.v:hover{color:var(--gold-light)}
     .cta-row{margin:40px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-    .btn{min-height:54px;padding:0 24px;display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:99px;border:1px solid transparent;transition:transform .25s}
+    .btn{min-height:54px;padding:0 24px;display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;border-radius:99px;border:1px solid transparent;transition:transform .25s}
     .btn:hover{transform:translateY(-3px)}
     .btn-wa{color:#07130b;background:linear-gradient(135deg,#9ff5bd,#3fc873);box-shadow:0 15px 36px rgba(63,200,115,.24)}
     .btn-call{color:#120d03;background:linear-gradient(135deg,#f7e2a6,#dcab3f);box-shadow:0 15px 36px rgba(220,171,63,.24)}
     .btn-mail{color:var(--cream);border-color:var(--line);background:rgba(255,255,255,.04)}
     .owner{margin:40px auto 0;color:#8b90a0;font-size:11px}.owner b{color:var(--cream);font-family:var(--serif);font-size:15px}
     .footer{margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);width:min(1120px,100%);margin-inline:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#5c6273;font-size:9px;letter-spacing:.05em}
+    .reveal{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s ease}
+    .reveal.in{opacity:1;transform:none}
 
-    .reveal{opacity:0;transform:translateY(46px)}
-
-    @keyframes cardBreath{0%,100%{transform:translateY(0) rotateZ(-.4deg)}50%{transform:translateY(-12px) rotateZ(.5deg)}}
     @keyframes scrollLine{0%{transform:translateY(0)}100%{transform:translateY(360%)}}
-    @keyframes beamSway{to{transform:translateX(-50%) rotate(-6deg)}}
-    @keyframes chartDraw{to{stroke-dashoffset:0}}
-    @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
-    @keyframes steam{0%{opacity:0;transform:translateY(0) scaleX(1)}40%{opacity:.5}100%{opacity:0;transform:translateY(-22px) scaleX(1.5)}}
-
-    @media(max-width:900px){
-      .steps{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.svc-grid{grid-template-columns:1fr 1fr}
-      .top-phone{display:none}.topbar{width:calc(100% - 26px)}
-      .fcard{width:150px;height:196px;margin:-98px 0 0 -75px}
-      .cgrid{grid-template-columns:1fr}
-    }
-    @media(max-width:600px){
-      .topbar{top:12px}.tiny-mark{width:42px;height:42px}.wordmark strong{font-size:18px}.wordmark small{display:none}
-      .cinema{height:560vh}
-      .office{width:96vw}
-      .intro h1{font-size:clamp(50px,15vw,80px)}.intro p{display:none}
-      .caption h2{font-size:clamp(32px,9vw,52px)}.caption p{display:none}
-      .fcard{width:124px;height:162px;margin:-81px 0 0 -62px}
-      .fc-info p{display:none}.fc-cta{font-size:6px;left:10px;right:10px;bottom:8px}
-      .svc-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
-      .cgrid{grid-template-columns:1fr}.progress{right:8px}
-      .footer{justify-content:center;text-align:center}
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-      .cinema{height:auto;padding:110px 20px 0}
-      .stage{position:relative;height:auto;overflow:visible;display:block}
-      .stage-inner{position:relative}
-      .intro{position:relative;inset:auto;transform:none;margin:0 auto 40px}
-      .office-rig{position:relative;inset:auto;width:min(1180px,94vw);transform:none;margin:0 auto 40px;opacity:1}
-      .office{position:relative;inset:auto;transform:none}
-      .layer.back,.layer.mid,.layer.fore{transform:none}
-      .caption{display:none}
-      .fan{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;transform:none}
-      .fcard{position:relative;left:auto;top:auto;width:100%!important;height:240px!important;margin:0!important;opacity:1!important;transform:none!important}
-      .tilt{transform:none!important}.scroll-cue,.progress{display:none}
-      .reveal{opacity:1;transform:none}
-    }
+    @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.svc-grid{grid-template-columns:1fr 1fr}.top-phone{display:none}.topbar{width:calc(100% - 26px)}.cgrid{grid-template-columns:1fr}}
+    @media(max-width:600px){.topbar{top:12px}.tiny-mark{width:42px;height:42px}.wordmark strong{font-size:18px}.wordmark small{display:none}.cap p{display:none}.svc-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.progress{right:8px}.footer{justify-content:center;text-align:center}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
   </style>
 </head>
 <body>
-  <div class="site">
-    <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
-    <div class="sky"></div><div class="beam"></div><div class="grain"></div><div class="vignette"></div>
+  <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+  <div class="grain"></div><div class="vignette"></div>
 
-    <header class="topbar">
-      <a class="wordmark" href="#top" aria-label="Sai Kripa Group home">
-        <svg class="tiny-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e9bc"/><stop offset=".5" stop-color="#d9ac42"/><stop offset="1" stop-color="#9c7826"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#0c1226" stroke="url(#mg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#mg)" stroke-width="1.4"/><text x="60" y="78" text-anchor="middle" fill="url(#mg)" font-family="Georgia" font-size="50" font-weight="bold" letter-spacing="-3">SK</text></svg>
-        <span><strong>Sai Kripa Group</strong><small>Tax · Finance · Legal</small></span>
-      </a>
-      <div class="top-actions"><span class="top-phone">Call <b>98877 05993</b></span><a class="top-cta wa-link" href="#">WhatsApp us ↗</a></div>
-    </header>
-    <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Sai Kripa Group home">
+      <svg class="tiny-mark" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e9bc"/><stop offset=".5" stop-color="#d9ac42"/><stop offset="1" stop-color="#9c7826"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#0c1226" stroke="url(#mg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#mg)" stroke-width="1.4"/><text x="60" y="78" text-anchor="middle" fill="url(#mg)" font-family="Georgia" font-size="50" font-weight="bold" letter-spacing="-3">SK</text></svg>
+      <span><strong>Sai Kripa Group</strong><small>Tax · Finance · Legal</small></span>
+    </a>
+    <div class="top-actions"><span class="top-phone">Call <b>98877 05993</b></span><a class="top-cta wa-link" href="#">WhatsApp us ↗</a></div>
+  </header>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-    <main>
-      <section class="cinema" id="top">
-        <div class="stage">
-          <div class="stage-inner">
+  <!-- captions synced to 3D scroll -->
+  <div class="overlay" id="overlay">
+    <div class="cap" data-at="0"><p class="kicker">Your trusted tax &amp; legal partner</p><h1>Sai Kripa<em>Group</em></h1><p>Tax · Finance · Legal — complete business solutions under one roof. Scroll to begin the journey.</p></div>
+    <div class="cap" data-at="0.19"><p class="kicker">01 · Taxation</p><h2>Income Tax <em>Returns</em></h2><p>ITR filing for individuals, professionals and businesses — accurate and on time.</p><span class="badge">Tap cards later to enquire on WhatsApp</span></div>
+    <div class="cap" data-at="0.35"><p class="kicker">02 · Compliance</p><h2>GST, <em>simplified</em></h2><p>Registration and monthly returns handled end-to-end, without the stress.</p></div>
+    <div class="cap" data-at="0.51"><p class="kicker">03 · Books &amp; Payroll</p><h2>Accounting &amp; <em>TDS</em></h2><p>Bookkeeping, TDS/TCS, ESI &amp; PF — your records, perfectly in order.</p></div>
+    <div class="cap" data-at="0.67"><p class="kicker">04 · Setup</p><h2>Company <em>Registration</em></h2><p>Company, firm and startup registration, project &amp; CMA reports for funding.</p></div>
+    <div class="cap" data-at="0.83"><p class="kicker">05 · Growth &amp; Legal</p><h2>Loans &amp; <em>Advisory</em></h2><p>Loan consultancy, notice replies and expert legal guidance — 50 Lakh+ cases handled.</p></div>
+  </div>
+  <div class="scroll-cue" id="cue"><span>Scroll to enter</span><i></i></div>
 
-            <!-- ACT 1: intro -->
-            <div class="intro">
-              <p class="kicker">Your trusted tax &amp; legal partner</p>
-              <h1>Welcome to<em>Sai Kripa Group</em></h1>
-              <p>Complete business solutions under one roof. Scroll to step inside and see everything we handle for you.</p>
-            </div>
+  <!-- scroll driver -->
+  <section class="journey" id="top" aria-hidden="true"></section>
 
-            <!-- ACT 2: the office -->
-            <div class="office-rig" id="officeRig">
-            <div class="office" id="office" aria-label="Sai Kripa Group office">
-              <div class="layer back">
-                <svg viewBox="0 0 1180 740" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141d33"/><stop offset="1" stop-color="#0c1122"/></linearGradient>
-                    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5cf7e"/><stop offset=".5" stop-color="#c98a45"/><stop offset="1" stop-color="#2a2f4a"/></linearGradient>
-                    <radialGradient id="sun" cx="50%" cy="30%"><stop offset="0" stop-color="#ffe6ad"/><stop offset=".4" stop-color="#f0b85f" stop-opacity=".8"/><stop offset="1" stop-color="#f0b85f" stop-opacity="0"/></radialGradient>
-                    <linearGradient id="goldL" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e2a6"/><stop offset=".5" stop-color="#dcab3f"/><stop offset="1" stop-color="#9c7826"/></linearGradient>
-                  </defs>
-                  <rect width="1180" height="740" fill="#101829"/>
-                  <!-- big window -->
-                  <rect x="150" y="70" width="880" height="470" rx="10" fill="url(#dawn)"/>
-                  <circle cx="590" cy="250" r="230" fill="url(#sun)"/>
-                  <!-- skyline -->
-                  <g fill="#1b2338" opacity=".92">
-                    <rect x="180" y="360" width="70" height="180"/><rect x="260" y="300" width="54" height="240"/><rect x="326" y="390" width="46" height="150"/>
-                    <rect x="384" y="330" width="64" height="210"/><rect x="462" y="410" width="40" height="130"/><rect x="512" y="280" width="76" height="260"/>
-                    <rect x="600" y="360" width="52" height="180"/><rect x="664" y="410" width="44" height="130"/><rect x="720" y="320" width="70" height="220"/>
-                    <rect x="802" y="380" width="50" height="160"/><rect x="864" y="300" width="60" height="240"/><rect x="936" y="400" width="60" height="140"/>
-                  </g>
-                  <g fill="#f4cf82" class="citylights">
-                    <rect x="276" y="330" width="7" height="9"/><rect x="292" y="356" width="7" height="9"/><rect x="404" y="360" width="7" height="9"/><rect x="424" y="392" width="7" height="9"/>
-                    <rect x="532" y="316" width="7" height="9"/><rect x="552" y="352" width="7" height="9"/><rect x="736" y="352" width="7" height="9"/><rect x="756" y="392" width="7" height="9"/><rect x="880" y="340" width="7" height="9"/><rect x="900" y="380" width="7" height="9"/>
-                  </g>
-                  <!-- window frame + mullions -->
-                  <rect x="150" y="70" width="880" height="470" rx="10" fill="none" stroke="url(#goldL)" stroke-width="6"/>
-                  <line x1="590" y1="70" x2="590" y2="540" stroke="url(#goldL)" stroke-width="4" opacity=".8"/>
-                  <line x1="150" y1="305" x2="1030" y2="305" stroke="url(#goldL)" stroke-width="4" opacity=".8"/>
-                  <!-- side walls hint -->
-                  <path d="M0 0h150v740H0z" fill="#0d1428" opacity=".6"/>
-                  <path d="M0 0h150v740H0z" fill="#0c1122"/>
-                  <rect x="0" y="0" width="150" height="740" fill="#0e1526"/>
-                  <rect x="1030" y="0" width="150" height="740" fill="#0e1526"/>
-                  <!-- framed certificate right wall -->
-                  <rect x="1058" y="150" width="96" height="120" rx="6" fill="#0c1226" stroke="url(#goldL)" stroke-width="3"/>
-                  <g stroke="#6f7a96" stroke-width="3" opacity=".7"><line x1="1074" y1="180" x2="1138" y2="180"/><line x1="1074" y1="196" x2="1138" y2="196"/><line x1="1074" y1="212" x2="1120" y2="212"/></g>
-                  <circle cx="1106" cy="240" r="12" fill="none" stroke="url(#goldL)" stroke-width="3"/>
-                </svg>
-              </div>
-
-              <div class="layer mid">
-                <svg viewBox="0 0 1180 740" preserveAspectRatio="xMidYMid meet">
-                  <defs>
-                    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26304a"/><stop offset="1" stop-color="#141b2e"/></linearGradient>
-                    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b31"/><stop offset="1" stop-color="#13284a"/></linearGradient>
-                    <radialGradient id="lamp" cx="50%" cy="20%" r="70%"><stop offset="0" stop-color="#ffe4a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe4a0" stop-opacity="0"/></radialGradient>
-                    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e2a6"/><stop offset=".5" stop-color="#dcab3f"/><stop offset="1" stop-color="#9c7826"/></linearGradient>
-                  </defs>
-                  <!-- lamp glow -->
-                  <ellipse cx="905" cy="470" rx="150" ry="120" fill="url(#lamp)" opacity=".5"/>
-                  <!-- desk -->
-                  <rect x="120" y="516" width="940" height="150" rx="14" fill="url(#desk)"/>
-                  <rect x="120" y="516" width="940" height="10" rx="5" fill="url(#gold2)" opacity=".85"/>
-                  <!-- monitor -->
-                  <rect x="360" y="300" width="300" height="196" rx="12" fill="#0a1120"/>
-                  <rect x="360" y="300" width="300" height="196" rx="12" fill="url(#screen)" stroke="url(#gold2)" stroke-width="3"/>
-                  <rect x="494" y="496" width="32" height="26" fill="#20293f"/>
-                  <rect x="454" y="520" width="112" height="10" rx="5" fill="#20293f"/>
-                  <!-- chart on screen -->
-                  <g opacity=".95"><line x1="384" y1="470" x2="636" y2="470" stroke="#38466a" stroke-width="2"/><line x1="384" y1="470" x2="384" y2="330" stroke="#38466a" stroke-width="2"/>
-                    <rect x="404" y="424" width="20" height="46" fill="#37568f"/><rect x="440" y="400" width="20" height="70" fill="#4b7bd6"/><rect x="476" y="416" width="20" height="54" fill="#37568f"/><rect x="512" y="382" width="20" height="88" fill="#4b7bd6"/><rect x="548" y="360" width="20" height="110" fill="#5b8be0"/>
-                    <polyline points="404,430 448,406 490,414 532,378 592,344" fill="none" stroke="url(#gold2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="360" stroke-dashoffset="360" style="animation:chartDraw 2.2s ease-out .4s forwards"/>
-                    <circle cx="592" cy="344" r="6" fill="#f7e2a6"/>
-                    <path d="M576 330l16-16 16 16" fill="none" stroke="#f7e2a6" stroke-width="3" stroke-linecap="round"/>
-                  </g>
-                  <!-- laptop left -->
-                  <g><path d="M180 500l28-70h150l28 70z" fill="#1b2440" stroke="url(#gold2)" stroke-width="2"/><rect x="210" y="440" width="118" height="56" rx="4" fill="#12213c"/><rect x="168" y="500" width="220" height="14" rx="6" fill="#222c46"/></g>
-                  <!-- documents stack -->
-                  <g><rect x="690" y="470" width="120" height="50" rx="4" fill="#e9e3d3" transform="rotate(-5 750 495)"/><rect x="698" y="464" width="120" height="50" rx="4" fill="#f4efe2" transform="rotate(2 758 489)"/><g stroke="#b9b09a" stroke-width="2" transform="rotate(2 758 489)"><line x1="712" y1="478" x2="800" y2="478"/><line x1="712" y1="488" x2="800" y2="488"/><line x1="712" y1="498" x2="770" y2="498"/></g><path d="M812 452l4 30" stroke="url(#gold2)" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-                  <!-- calculator -->
-                  <g><rect x="626" y="474" width="60" height="46" rx="6" fill="#1c2740" stroke="url(#gold2)" stroke-width="1.5"/><rect x="632" y="480" width="48" height="12" rx="2" fill="#2f7d5a"/><g fill="#33405f"><rect x="632" y="498" width="10" height="7"/><rect x="646" y="498" width="10" height="7"/><rect x="660" y="498" width="10" height="7"/><rect x="632" y="509" width="10" height="7"/><rect x="646" y="509" width="10" height="7"/><rect x="660" y="509" width="10" height="7"/></g></g>
-                  <!-- desk lamp -->
-                  <g stroke="url(#gold2)" stroke-width="6" fill="none" stroke-linecap="round"><path d="M905 512v-40l-30-46"/><path d="M875 426l44-16"/></g><path d="M905 402l30 18-12 22-38-8z" fill="url(#gold2)"/>
-                  <!-- coffee cup + steam -->
-                  <g><ellipse cx="300" cy="516" rx="26" ry="8" fill="#101a30"/><path d="M276 500h48v6a24 24 0 0 1-48 0z" fill="#20293f" stroke="url(#gold2)" stroke-width="1.5"/><path d="M324 502h10a9 9 0 0 1 0 18h-6" fill="none" stroke="url(#gold2)" stroke-width="3"/><g fill="#cdd6e6" opacity=".5"><path d="M292 492c-4-8 4-12 0-20" stroke="#cdd6e6" stroke-width="2" fill="none" style="animation:steam 3s ease-in-out infinite"/><path d="M308 492c-4-8 4-12 0-20" stroke="#cdd6e6" stroke-width="2" fill="none" style="animation:steam 3s ease-in-out 1s infinite"/></g></g>
-                  <!-- plant -->
-                  <g><path d="M980 516l10-40h26l10 40z" fill="#1c2740" stroke="url(#gold2)" stroke-width="1.5"/><g fill="#2f6b52"><path d="M1003 476c-18-6-28-30-14-46 8 16 20 24 14 46z"/><path d="M1003 476c18-6 28-30 14-46-8 16-20 24-14 46z"/><path d="M1003 478c0-26 0-44 0-58 6 18 6 40 0 58z"/></g></g>
-                  <!-- nameplate -->
-                  <g><rect x="430" y="536" width="180" height="26" rx="4" fill="#0e1626" stroke="url(#gold2)" stroke-width="1.5"/><text x="520" y="554" text-anchor="middle" fill="url(#gold2)" font-family="Georgia" font-size="15" letter-spacing="2" font-style="italic">Sai Kripa</text></g>
-                </svg>
-              </div>
-
-              <div class="layer fore">
-                <svg viewBox="0 0 1180 740" preserveAspectRatio="xMidYMid slice">
-                  <defs><linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2138"/><stop offset="1" stop-color="#0c1122"/></linearGradient><linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e2a6"/><stop offset="1" stop-color="#b1832f"/></linearGradient></defs>
-                  <!-- chair back silhouette -->
-                  <path d="M470 740v-70a70 70 0 0 1 240 0v70z" fill="url(#chair)" opacity=".96"/>
-                  <path d="M470 690a70 70 0 0 1 240 0" fill="none" stroke="url(#gold3)" stroke-width="2" opacity=".4"/>
-                  <!-- foreground plant leaves left -->
-                  <g fill="#24503f" opacity=".95"><path d="M40 740c0-90 30-150 96-190-18 70-30 130-30 190z"/><path d="M96 740c0-70 30-120 84-150-24 54-44 96-44 150z"/></g>
-                  <!-- soft foreground shadow -->
-                  <rect x="0" y="640" width="1180" height="100" fill="#06080f" opacity=".5"/>
-                </svg>
-              </div>
-            </div>
-            </div>
-
-            <!-- captions -->
-            <div class="caption cap-office">
-              <p class="kicker">Step inside</p>
-              <h2>Your office for <em>every</em> compliance</h2>
-              <p>Tax, finance and legal — organised, accurate and handled by experts who care about your peace of mind.</p>
-            </div>
-            <div class="caption cap-services">
-              <p class="kicker">Complete solutions, one roof</p>
-              <h2>Watch every service <em>come to you</em></h2>
-              <p>From ITR and GST to accounting, loans and registrations — tap any card to start on WhatsApp.</p>
-            </div>
-
-            <!-- ACT 3: floating service cards -->
-            <div class="fan" id="fan">
-              <div class="fcard" id="c0"><div class="breath" style="--sp:5.4s;--dl:-1s"><div class="tilt"><div class="glass"><div class="fc-top"><span>Taxation</span><span class="num">01</span></div><div class="fc-icon" data-icon="itr" data-color="#e4bd63"></div><div class="fc-info"><h3>Income Tax Return</h3><p>ITR filing for individuals &amp; business</p></div><a class="fc-cta wa-link" data-service="Income Tax Return (ITR Filing)" href="#"><span>Enquire on WhatsApp</span><span>↗</span></a></div></div></div></div>
-              <div class="fcard" id="c1"><div class="breath" style="--sp:6.1s;--dl:-3s"><div class="tilt"><div class="glass"><div class="fc-top"><span>Compliance</span><span class="num">02</span></div><div class="fc-icon" data-icon="gst" data-color="#f2cf7e"></div><div class="fc-info"><h3>GST Registration</h3><p>Registration &amp; monthly return filing</p></div><a class="fc-cta wa-link" data-service="GST Registration & Return" href="#"><span>Enquire on WhatsApp</span><span>↗</span></a></div></div></div></div>
-              <div class="fcard" id="c2"><div class="breath" style="--sp:5.7s;--dl:-2.2s"><div class="tilt"><div class="glass"><div class="fc-top"><span>Payroll</span><span class="num">03</span></div><div class="fc-icon" data-icon="tds" data-color="#5b8be0"></div><div class="fc-info"><h3>TDS / TCS Services</h3><p>Deduction, deposit &amp; return filing</p></div><a class="fc-cta wa-link" data-service="TDS / TCS Services" href="#"><span>Enquire on WhatsApp</span><span>↗</span></a></div></div></div></div>
-              <div class="fcard" id="c3"><div class="breath" style="--sp:6.4s;--dl:-4s"><div class="tilt"><div class="glass"><div class="fc-top"><span>Books</span><span class="num">04</span></div><div class="fc-icon" data-icon="acc" data-color="#e4bd63"></div><div class="fc-info"><h3>Accounting</h3><p>All types of bookkeeping &amp; accounts</p></div><a class="fc-cta wa-link" data-service="Accounting Solutions (All Types)" href="#"><span>Enquire on WhatsApp</span><span>↗</span></a></div></div></div></div>
-              <div class="fcard" id="c4"><div class="breath" style="--sp:5.9s;--dl:-2.8s"><div class="tilt"><div class="glass"><div class="fc-top"><span>Setup</span><span class="num">05</span></div><div class="fc-icon" data-icon="reg" data-color="#f2cf7e"></div><div class="fc-info"><h3>Company Registration</h3><p>Company, firm &amp; startup setup</p></div><a class="fc-cta wa-link" data-service="Company / Firm Registration" href="#"><span>Enquire on WhatsApp</span><span>↗</span></a></div></div></div></div>
-              <div class="fcard" id="c5"><div class="breath" style="--sp:6.6s;--dl:-1.5s"><div class="tilt"><div class="glass"><div class="fc-top"><span>Finance</span><span class="num">06</span></div><div class="fc-icon" data-icon="loan" data-color="#8fb0e8"></div><div class="fc-info"><h3>Loan Consultancy</h3><p>Business &amp; personal loan guidance</p></div><a class="fc-cta wa-link" data-service="Loan Consultancy (Business / Personal)" href="#"><span>Enquire on WhatsApp</span><span>↗</span></a></div></div></div></div>
-            </div>
-
-            <div class="scroll-cue"><span>Scroll to enter</span><i></i></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROCESS -->
-      <section class="sec" id="process">
-        <div class="sec-head reveal"><p class="kicker">How we work</p><h2>Simple, <em>step by step.</em></h2><p>A clear, guided process — you stay informed while we handle the paperwork, filing and compliance.</p></div>
-        <div class="steps">
-          <div class="step reveal"><div class="glow"></div><div class="n">01</div><h3>Consultation</h3><p>We understand your needs — personal, business or firm — and map the right services.</p></div>
-          <div class="step reveal"><div class="glow"></div><div class="n">02</div><h3>Documentation</h3><p>We collect and organise your documents, records and details, accurately.</p></div>
-          <div class="step reveal"><div class="glow"></div><div class="n">03</div><h3>Filing &amp; Compliance</h3><p>Returns, registrations and replies are filed correctly and on time.</p></div>
-          <div class="step reveal"><div class="glow"></div><div class="n">04</div><h3>Peace of Mind</h3><p>Ongoing advisory, reminders and expert support whenever you need it.</p></div>
-        </div>
-        <div class="stats">
-          <div class="stat reveal"><b>50L+</b><span>Cases handled</span></div>
-          <div class="stat reveal"><b>10+</b><span>Core services</span></div>
-          <div class="stat reveal"><b>100%</b><span>Compliance focus</span></div>
-          <div class="stat reveal"><b>1</b><span>Roof, all solutions</span></div>
-        </div>
-      </section>
-
-      <!-- SERVICES DETAIL -->
-      <section class="sec" id="services">
-        <div class="sec-head reveal"><p class="kicker">Everything we offer</p><h2>All services, <em>under one roof.</em></h2></div>
-        <div class="svc-grid" id="svcGrid"></div>
-      </section>
-
-      <!-- CONTACT -->
-      <section class="contact" id="contact">
-        <div class="contact-inner">
-          <svg class="tiny-mark" style="width:92px;height:92px;margin:0 auto 22px" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e9bc"/><stop offset=".5" stop-color="#d9ac42"/><stop offset="1" stop-color="#9c7826"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#0c1226" stroke="url(#cg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#cg)" stroke-width="1.4"/><text x="60" y="78" text-anchor="middle" fill="url(#cg)" font-family="Georgia" font-size="50" font-weight="bold" letter-spacing="-3">SK</text></svg>
-          <h2 class="reveal">Let's sort your<br><em>compliance today.</em></h2>
-          <p class="sub reveal">Complete business solutions under one roof — tax, finance and legal. Reach out and talk to an expert.</p>
-          <div class="cgrid">
-            <div class="ccard reveal"><div class="lbl">Call / WhatsApp</div><a class="v" href="tel:+919887705993">98877 05993</a><a class="v" href="tel:+919214862726">92148 62726</a><a class="v" href="tel:+919261626392">92616 26392</a></div>
-            <div class="ccard reveal"><div class="lbl">Email</div><a class="v" href="mailto:Kripasai2017@gmail.com" style="font-size:15px;word-break:break-all">Kripasai2017@gmail.com</a><div class="lbl" style="margin-top:18px">Proprietor</div><div class="v" style="font-size:17px">Pramod Kumar Sharma</div></div>
-            <div class="ccard reveal"><div class="lbl">Special services</div><div class="v" style="font-size:15px">Notice Reply · IT &amp; GST</div><div class="v" style="font-size:15px">50 Lakh+ Cases</div><div class="v" style="font-size:15px">Expert Consultation · Legal Advisory</div></div>
-          </div>
-          <div class="cta-row reveal">
-            <a class="btn btn-wa wa-link" href="#">◉ WhatsApp us</a>
-            <a class="btn btn-call" href="tel:+919887705993">✆ Call now</a>
-            <a class="btn btn-mail" href="mailto:Kripasai2017@gmail.com">✉ Email us</a>
-          </div>
-          <div class="owner reveal">Trusted tax &amp; legal partner · <b>Sai Kripa Group</b></div>
-          <footer class="footer"><span>SAI KRIPA GROUP · TAX · FINANCE · LEGAL</span><span>COMPLETE BUSINESS SOLUTIONS UNDER ONE ROOF</span><span>© <span id="year"></span> Sai Kripa Group</span></footer>
-        </div>
-      </section>
-    </main>
+  <!-- static fallback hero -->
+  <div class="static-hero">
+    <div>
+      <p class="kicker" style="color:var(--gold-light);letter-spacing:.3em;font-size:10px;text-transform:uppercase">Your trusted tax &amp; legal partner</p>
+      <h1 style="margin-top:14px">Sai Kripa<em>Group</em></h1>
+      <p>Complete business solutions under one roof — tax, finance &amp; legal.</p>
+    </div>
   </div>
 
-  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('cine')}</script>
+  <div class="content">
+    <section class="sec" id="process">
+      <div class="sec-head reveal"><p class="kicker">How we work</p><h2>Simple, <em>step by step.</em></h2><p>A clear, guided process — you stay informed while we handle the paperwork, filing and compliance.</p></div>
+      <div class="steps">
+        <div class="step reveal"><div class="glow"></div><div class="n">01</div><h3>Consultation</h3><p>We understand your needs — personal, business or firm — and map the right services.</p></div>
+        <div class="step reveal"><div class="glow"></div><div class="n">02</div><h3>Documentation</h3><p>We collect and organise your documents and records, accurately.</p></div>
+        <div class="step reveal"><div class="glow"></div><div class="n">03</div><h3>Filing &amp; Compliance</h3><p>Returns, registrations and replies are filed correctly and on time.</p></div>
+        <div class="step reveal"><div class="glow"></div><div class="n">04</div><h3>Peace of Mind</h3><p>Ongoing advisory, reminders and expert support whenever you need it.</p></div>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><b>50L+</b><span>Cases handled</span></div>
+        <div class="stat reveal"><b>10+</b><span>Core services</span></div>
+        <div class="stat reveal"><b>100%</b><span>Compliance focus</span></div>
+        <div class="stat reveal"><b>1</b><span>Roof, all solutions</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="sec-head reveal"><p class="kicker">Everything we offer</p><h2>All services, <em>under one roof.</em></h2></div>
+      <div class="svc-grid" id="svcGrid"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <svg class="tiny-mark" style="width:92px;height:92px;margin:0 auto 22px" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e9bc"/><stop offset=".5" stop-color="#d9ac42"/><stop offset="1" stop-color="#9c7826"/></linearGradient></defs><circle cx="60" cy="60" r="55" fill="#0c1226" stroke="url(#cg)" stroke-width="5"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#cg)" stroke-width="1.4"/><text x="60" y="78" text-anchor="middle" fill="url(#cg)" font-family="Georgia" font-size="50" font-weight="bold" letter-spacing="-3">SK</text></svg>
+        <h2 class="reveal">Let's sort your<br><em>compliance today.</em></h2>
+        <p class="sub reveal">Complete business solutions under one roof — tax, finance and legal. Reach out and talk to an expert.</p>
+        <div class="cgrid">
+          <div class="ccard reveal"><div class="lbl">Call / WhatsApp</div><a class="v" href="tel:+919887705993">98877 05993</a><a class="v" href="tel:+919214862726">92148 62726</a><a class="v" href="tel:+919261626392">92616 26392</a></div>
+          <div class="ccard reveal"><div class="lbl">Email</div><a class="v" href="mailto:Kripasai2017@gmail.com" style="font-size:15px;word-break:break-all">Kripasai2017@gmail.com</a><div class="lbl" style="margin-top:18px">Proprietor</div><div class="v" style="font-size:17px">Pramod Kumar Sharma</div></div>
+          <div class="ccard reveal"><div class="lbl">Special services</div><div class="v" style="font-size:15px">Notice Reply · IT &amp; GST</div><div class="v" style="font-size:15px">50 Lakh+ Cases</div><div class="v" style="font-size:15px">Expert Consultation · Legal Advisory</div></div>
+        </div>
+        <div class="cta-row reveal">
+          <a class="btn btn-wa wa-link" href="#">◉ WhatsApp us</a>
+          <a class="btn btn-call" href="tel:+919887705993">✆ Call now</a>
+          <a class="btn btn-mail" href="mailto:Kripasai2017@gmail.com">✉ Email us</a>
+        </div>
+        <div class="owner reveal">Trusted tax &amp; legal partner · <b>Sai Kripa Group</b></div>
+        <footer class="footer"><span>SAI KRIPA GROUP · TAX · FINANCE · LEGAL</span><span>COMPLETE BUSINESS SOLUTIONS UNDER ONE ROOF</span><span>© <span id="year"></span> Sai Kripa Group</span></footer>
+      </div>
+    </section>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.15/dist/lenis.min.js"></script>
+
+  <!-- non-3D setup: links, services grid, reveals -->
   <script>
     (()=>{
-      const WHATSAPP_NUMBER='919887705993';
-      const wa=t=>`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
+      const WA='919887705993';
+      const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
       const general='Hi Sai Kripa Group! I would like to know more about your tax, finance and legal services. Please guide me.';
       document.querySelectorAll('.wa-link').forEach(a=>{a.href=wa(general);a.target='_blank';a.rel='noreferrer'});
-      document.querySelectorAll('.fc-cta[data-service]').forEach(a=>{a.href=wa(`Hi Sai Kripa Group! I am interested in your "${a.dataset.service}" service. Please share the details and charges.`);a.target='_blank';a.rel='noreferrer'});
       document.querySelector('#year').textContent=new Date().getFullYear();
 
-      // icons
-      function svcIcon(type,color,id){
+      function icon(type,color,id){
         const g=`ic-${id}`;const st=`fill="none" stroke="url(#${g})" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;
         let b='';
         if(type==='itr')b=`<rect x="98" y="40" width="104" height="156" rx="14" ${st}/><path d="M124 78h52M124 100h52M124 122h30" ${st}/><text x="150" y="182" text-anchor="middle" fill="url(#${g})" font-family="Georgia" font-size="52" font-weight="bold">₹</text>`;
@@ -416,9 +232,6 @@
         if(type==='loan')b=`<path d="M150 40l74 40H76z" ${st}/><path d="M92 92v74M128 92v74M172 92v74M208 92v74M76 178h148" ${st}/><text x="150" y="150" text-anchor="middle" fill="url(#${g})" font-family="Georgia" font-size="40" font-weight="bold">₹</text>`;
         return `<svg viewBox="0 0 300 235" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d8"/><stop offset=".45" stop-color="${color}"/><stop offset="1" stop-color="#9c7826"/></linearGradient></defs>${b}</svg>`;
       }
-      document.querySelectorAll('.fc-icon').forEach((n,i)=>{n.innerHTML=svcIcon(n.dataset.icon,n.dataset.color,i)});
-
-      // services detail grid
       const services=[
         ['itr','#e4bd63','Income Tax Return','ITR filing — individuals & business'],
         ['gst','#f2cf7e','GST Registration & Return','Registration + monthly returns'],
@@ -433,93 +246,208 @@
         ['loan','#8fb0e8','50 Lakh+ Case Handling','High-value case expertise'],
         ['tds','#e4bd63','Legal Advisory (LLB)','Guidance for legal matters']
       ];
-      document.querySelector('#svcGrid').innerHTML=services.map((s,i)=>`<a class="svc-row wa-link" data-service="${s[2]}" href="#"><span class="ic">${svcIcon(s[0],s[1],'g'+i)}</span><span><h4>${s[2]}</h4><p>${s[3]}</p></span></a>`).join('');
-      document.querySelectorAll('#svcGrid .svc-row').forEach(a=>{a.href=wa(`Hi Sai Kripa Group! I am interested in your "${a.dataset.service}" service. Please share details.`);a.target='_blank';a.rel='noreferrer'});
+      document.querySelector('#svcGrid').innerHTML=services.map((s,i)=>`<a class="svc-row wa-link2" data-service="${s[2]}" href="#"><span class="ic">${icon(s[0],s[1],'g'+i)}</span><span><h4>${s[2]}</h4><p>${s[3]}</p></span></a>`).join('');
+      document.querySelectorAll('.wa-link2').forEach(a=>{a.href=wa(`Hi Sai Kripa Group! I am interested in your "${a.dataset.service}" service. Please share details.`);a.target='_blank';a.rel='noreferrer'});
 
-      const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-      const coarse=matchMedia('(pointer:coarse)').matches;
+      // reveal on scroll
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-      // hover tilt on cards
-      document.querySelectorAll('.fcard .tilt').forEach(tilt=>{
-        const card=tilt.closest('.fcard');
-        tilt.addEventListener('pointermove',e=>{if(coarse||reduced)return;const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;tilt.style.setProperty('--rx',`${(.5-y)*14}deg`);tilt.style.setProperty('--ry',`${(x-.5)*16}deg`);const gl=tilt.querySelector('.glass');gl.style.setProperty('--mx',`${x*100}%`);gl.style.setProperty('--my',`${y*100}%`)});
-        tilt.addEventListener('pointerleave',()=>{tilt.style.setProperty('--rx','0deg');tilt.style.setProperty('--ry','0deg')});
-      });
-
-      if(reduced){return;}
-
-      // subtle parallax on office rig (separate from GSAP-controlled #office) + layer depth
-      const rig=document.querySelector('#officeRig');
-      addEventListener('pointermove',e=>{if(coarse)return;const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);rig.style.setProperty('--ox',`${x*16}px`);rig.style.setProperty('--oy',`${y*11}px`);const back=rig.querySelector('.layer.back'),fore=rig.querySelector('.layer.fore');back.style.transform=`translateZ(-120px) scale(1.1) translate(${x*-10}px,${y*-7}px)`;fore.style.transform=`translateZ(90px) scale(1.03) translate(${x*22}px,${y*16}px)`;});
-
-      if(window.gsap&&window.ScrollTrigger&&window.Lenis){
-        gsap.registerPlugin(ScrollTrigger);
-        const lenis=new Lenis({duration:1.2,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-
-        gsap.from('.topbar',{y:-26,opacity:0,duration:.9,ease:'power3.out'});
-
-        // initial cinematic states
-        gsap.set('.office-rig',{autoAlpha:0});
-        gsap.set('#office',{scale:1.32});
-        gsap.set('.caption',{autoAlpha:0,y:24});
-        const arc=[[-34,4,-8],[-20,-13,-4],[-7,-21,-1],[7,-21,1],[20,-13,4],[34,4,8]];
-        const fx=()=>innerWidth<600?0.66:innerWidth<900?0.82:1;
-        gsap.set('.fcard',{autoAlpha:0,scale:.16,x:0,y:0,rotation:0});
-
-        const tl=gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:1.15,invalidateOnRefresh:true,onUpdate:s=>gsap.set('.progress span',{height:`${s.progress*100}%`})}});
-        // Act1 -> Act2
-        tl.to('.intro',{autoAlpha:0,y:-46,duration:.6,ease:'power2.in'},0.5)
-          .to('.office-rig',{autoAlpha:1,duration:1.7,ease:'power2.out'},0.55)
-          .to('#office',{scale:1.02,duration:1.7,ease:'power2.out'},0.55)
-          .to('.cap-office',{autoAlpha:1,y:0,duration:.5},2.3)
-          .to('.cap-office',{autoAlpha:0,y:-26,duration:.5},3.3)
-          .to('#office',{scale:1.16,duration:1.5,ease:'power1.inOut'},3.4)
-          .to('.office-rig',{autoAlpha:.42,duration:1.5,ease:'power1.inOut'},3.4);
-        // Act3: services float out from center in an arc
-        arc.forEach((p,i)=>{
-          tl.to('#c'+i,{autoAlpha:1,scale:1,x:()=>innerWidth*p[0]*fx()/100,y:()=>innerHeight*p[1]/100,rotation:p[2],duration:1.1,ease:'back.out(1.5)'},3.7+i*0.12);
-        });
-        tl.to('.cap-services',{autoAlpha:1,y:0,duration:.5},4.2)
-          .to('.scroll-cue',{autoAlpha:0,duration:.3},4.2)
-          .to('.cap-services',{autoAlpha:0,y:-26,duration:.5},6.1)
-          .to('.fcard',{autoAlpha:0,scale:.5,y:'-=14vh',duration:.9,stagger:.05,ease:'power2.in'},6.3)
-          .to('.office-rig',{autoAlpha:0,duration:.9,ease:'power2.in'},6.4)
-          .to('#office',{scale:.82,duration:.9,ease:'power2.in'},6.4)
-          .to('.stage-inner',{autoAlpha:0,duration:.5},7.3);
-
-        // reveal content sections
-        gsap.utils.toArray('.reveal').forEach(el=>{
-          gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
-        });
-      } else {
-        // fallback if GSAP/Lenis fail to load: reveal everything statically
-        document.documentElement.classList.remove('cine');
-        document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none'});
-      }
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('rm');}
     })();
   </script>
+
+  <!-- 3D scene -->
   <script type="module">
-    import * as THREE from 'https://esm.sh/three@0.181.2';
+    const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(rm){document.documentElement.classList.add('rm');}
+    else{
     try{
+      if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
+      const THREE=await import('three');
+      const {EffectComposer}=await import('three/addons/postprocessing/EffectComposer.js');
+      const {RenderPass}=await import('three/addons/postprocessing/RenderPass.js');
+      const {UnrealBloomPass}=await import('three/addons/postprocessing/UnrealBloomPass.js');
+      const {OutputPass}=await import('three/addons/postprocessing/OutputPass.js');
+      const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+
       const canvas=document.querySelector('#webgl');
-      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:innerWidth>700,powerPreference:'high-performance'});
-      renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1:1.5));renderer.setSize(innerWidth,innerHeight);
-      const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x070a12,.085);
-      const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,60);camera.position.z=9;
-      // refined atmosphere: soft dust motes in warm light, no hard shapes
-      const N=innerWidth<700?150:340,g=new THREE.BufferGeometry(),pos=new Float32Array(N*3),sz=new Float32Array(N);
-      for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*22;pos[i*3+1]=(Math.random()-.5)*14;pos[i*3+2]=(Math.random()-.5)*14;sz[i]=Math.random()*.05+.01}
-      g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('asize',new THREE.BufferAttribute(sz,1));
-      const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(247,226,166,1)');gr.addColorStop(.4,'rgba(228,189,99,.5)');gr.addColorStop(1,'rgba(228,189,99,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
-      const mat=new THREE.PointsMaterial({size:.16,map:tex,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending});
-      const pts=new THREE.Points(g,mat);scene.add(pts);
-      const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-      let mx=0,my=0;if(!reduced)addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*.5;my=(e.clientY/innerHeight-.5)*-.4});
+      const mobile=innerWidth<760;
+      const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:'high-performance'});
+      renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:2));
+      renderer.setSize(innerWidth,innerHeight);
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+
+      const scene=new THREE.Scene();
+      scene.background=new THREE.Color(0x070a12);
+      scene.fog=new THREE.FogExp2(0x070a12,0.021);
+
+      // reflections
+      const pmrem=new THREE.PMREMGenerator(renderer);
+      scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+
+      const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,0.1,220);
+      camera.position.set(0,1.2,12);
+
+      // lights
+      scene.add(new THREE.AmbientLight(0xbfd0ff,0.35));
+      const key=new THREE.DirectionalLight(0xffe4b0,2.1);key.position.set(6,9,8);scene.add(key);
+      const rim=new THREE.PointLight(0x4b7bd6,60,60);rim.position.set(-8,3,-6);scene.add(rim);
+      const warm=new THREE.PointLight(0xf0b85f,50,50);warm.position.set(7,-2,4);scene.add(warm);
+
+      // materials
+      const goldMat=new THREE.MeshStandardMaterial({color:0xd9ac42,metalness:1,roughness:0.22,envMapIntensity:1.3});
+      const goldGlow=new THREE.MeshStandardMaterial({color:0xe4bd63,metalness:1,roughness:0.25,emissive:0x5a3f16,emissiveIntensity:.5,envMapIntensity:1.4});
+      const navyMat=new THREE.MeshPhysicalMaterial({color:0x101a30,metalness:.4,roughness:.35,clearcoat:.6,envMapIntensity:1});
+      const blueMat=new THREE.MeshStandardMaterial({color:0x3f74ff,metalness:.7,roughness:.3,emissive:0x0b1c44,emissiveIntensity:.4,envMapIntensity:1.2});
+      const paperMat=new THREE.MeshStandardMaterial({color:0xf4efe2,metalness:0,roughness:.85});
+
+      const maxAniso=renderer.capabilities.getMaxAnisotropy();
+      // canvas-texture card face with readable detail
+      function cardTexture(title,sub,tag,accent){
+        const c=document.createElement('canvas');c.width=512;c.height=700;const x=c.getContext('2d');
+        const bg=x.createLinearGradient(0,0,512,700);bg.addColorStop(0,'#0e1730');bg.addColorStop(1,'#0a1122');x.fillStyle=bg;x.fillRect(0,0,512,700);
+        x.strokeStyle=accent;x.lineWidth=6;x.strokeRect(20,20,472,660);
+        x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;x.strokeRect(36,36,440,628);
+        x.fillStyle=accent;x.font='600 26px Georgia';x.fillText(tag,48,96);
+        x.fillStyle='#f6f2e8';x.font='700 60px Georgia';
+        title.split('\n').forEach((ln,i)=>x.fillText(ln,48,190+i*66));
+        x.fillStyle='#aeb4c4';x.font='300 24px Manrope, sans-serif';
+        let yy=title.split('\n').length*66+210;
+        sub.split('\n').forEach((ln)=>{x.fillText(ln,48,yy);yy+=34});
+        // ledger lines
+        x.strokeStyle='rgba(233,214,165,.25)';x.lineWidth=2;
+        for(let i=0;i<5;i++){x.beginPath();x.moveTo(48,470+i*34);x.lineTo(464,470+i*34);x.stroke();}
+        x.fillStyle=accent;x.font='600 20px Georgia';x.fillText('SAI KRIPA GROUP',48,656);
+        const t=new THREE.CanvasTexture(c);t.anisotropy=maxAniso;t.colorSpace=THREE.SRGBColorSpace;return t;
+      }
+
+      const world=new THREE.Group();scene.add(world);
+      const floaters=[];
+      function floaty(mesh,amp=0.25,spd=0.6){mesh.userData={baseY:mesh.position.y,amp,spd,phase:Math.random()*6.28,rot:(Math.random()-.5)*0.3};floaters.push(mesh);}
+
+      // coin helper
+      function coin(x,y,z,r=0.55){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.1,48),goldGlow);m.rotation.x=Math.PI/2;m.position.set(x,y,z);world.add(m);floaty(m,0.3,0.8);return m;}
+      // labeled 3D card
+      function card(cx,cy,cz,title,sub,tag,accent){
+        const g=new THREE.Group();g.position.set(cx,cy,cz);
+        const faceTex=cardTexture(title,sub,tag,accent);
+        const face=new THREE.MeshStandardMaterial({map:faceTex,roughness:.5,metalness:.05});
+        const edge=goldMat;
+        const box=new THREE.Mesh(new THREE.BoxGeometry(3.1,4.25,0.12),[edge,edge,edge,edge,face,edge]);
+        g.add(box);
+        // gold frame bar top
+        const bar=new THREE.Mesh(new THREE.BoxGeometry(3.1,0.12,0.14),goldGlow);bar.position.y=2.06;bar.position.z=0.02;g.add(bar);
+        world.add(g);floaty(g,0.28,0.5);g.userData.spinY=(Math.random()-.5)*0.2;return g;
+      }
+
+      // ---- CLUSTERS along -Z ----
+      // 0 hero emblem
+      const emblem=new THREE.Group();emblem.position.set(0,0.4,-2);
+      const torus=new THREE.Mesh(new THREE.TorusGeometry(1.5,0.09,24,120),goldGlow);emblem.add(torus);
+      const torus2=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.04,20,120),goldMat);emblem.add(torus2);
+      const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,0.12,64),navyMat);disc.rotation.x=Math.PI/2;emblem.add(disc);
+      const skTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.clearRect(0,0,512,512);x.fillStyle='#e4bd63';x.font='italic 700 210px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('SK',256,240);x.font='600 46px Georgia';x.fillText('EST. 2024',256,400);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t;})();
+      const skFace=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1),new THREE.MeshBasicMaterial({map:skTex,transparent:true}));skFace.position.z=0.09;emblem.add(skFace);
+      world.add(emblem);emblem.userData.hero=true;
+      for(let i=0;i<6;i++){const a=i/6*6.28;coin(Math.cos(a)*2.6,Math.sin(a)*1.6,-2+Math.sin(a),0.32);}
+
+      // 1 ITR
+      card(-2.2,0.2,-17,'Income\nTax','ITR filing for\nindividuals & business','01 · ITR','#e4bd63');
+      coin(-4.4,1.4,-16,0.5);coin(-3.6,-1.6,-18,0.4);
+      // 2 GST
+      card(2.4,0.6,-31,'GST\nReturns','Registration &\nmonthly filing','02 · GST','#f2cf7e');
+      for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.5,0.5),blueMat);b.position.set(4.2+Math.sin(i)*0.4,-.8+i*0.7,-30-i*0.3);world.add(b);floaty(b,0.4,0.9);}
+      // 3 Accounting / TDS
+      card(-2.4,-0.2,-45,'Books\n& TDS','Accounting, TDS/TCS,\nESI & PF','03 · ACCOUNTS','#e4bd63');
+      const ledger=new THREE.Mesh(new THREE.BoxGeometry(2,0.4,1.4),navyMat);ledger.position.set(-4.4,-1,-44);world.add(ledger);floaty(ledger,0.25,0.5);
+      coin(-4.2,1.2,-46,0.45);
+      // 4 Registration
+      card(2.4,0.2,-59,'Company\nSetup','Company, firm &\nstartup registration','04 · REGISTER','#f2cf7e');
+      const bld=new THREE.Group();bld.position.set(4.4,-0.4,-58);
+      const base=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.2,1.2),navyMat);bld.add(base);
+      for(let r=0;r<4;r++)for(let col=0;col<3;col++){const w=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.28,0.05),goldGlow);w.position.set(-0.45+col*0.45,0.7-r*0.45,0.62);bld.add(w);}
+      const roof=new THREE.Mesh(new THREE.ConeGeometry(1.3,0.7,4),goldMat);roof.position.y=1.45;roof.rotation.y=Math.PI/4;bld.add(roof);
+      world.add(bld);floaty(bld,0.2,0.4);
+      // 5 Growth + Legal
+      card(-2.2,0.4,-73,'Loans &\nAdvisory','Loan consultancy,\nnotice reply, legal','05 · GROWTH','#8fb0e8');
+      const chart=new THREE.Group();chart.position.set(3.4,-1.2,-73);
+      [0.8,1.4,1.1,2.1,2.8].forEach((h,i)=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(0.42,h,0.42),i%2?blueMat:goldGlow);bar.position.set(i*0.6-1.2,h/2,0);chart.add(bar);});
+      const arrow=new THREE.Mesh(new THREE.ConeGeometry(0.28,0.6,20),goldGlow);arrow.position.set(1.5,3.1,0);arrow.rotation.z=-0.7;chart.add(arrow);
+      world.add(chart);floaty(chart,0.22,0.4);
+
+      // gold dust particles
+      const N=mobile?260:620,pos=new Float32Array(N*3);
+      for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*40;pos[i*3+1]=(Math.random()-.5)*26;pos[i*3+2]=-Math.random()*90+8;}
+      const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      const dust=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(247,226,166,1)');gr.addColorStop(.4,'rgba(228,189,99,.5)');gr.addColorStop(1,'rgba(228,189,99,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+      const particles=new THREE.Points(pg,new THREE.PointsMaterial({size:0.12,map:dust,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));
+      scene.add(particles);
+
+      // post-processing bloom
+      const composer=new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene,camera));
+      let bloom=null;
+      if(!mobile){bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.72,0.55,0.82);composer.addPass(bloom);}
+      composer.addPass(new OutputPass());
+
+      // camera path keyframes
+      const K=[
+        {p:[0,1.2,11],l:[0,0.4,-2]},
+        {p:[-1.4,0.7,-9],l:[-2.2,0.2,-17]},
+        {p:[1.8,1.1,-23],l:[2.4,0.6,-31]},
+        {p:[-1.8,0.2,-37],l:[-2.4,-0.2,-45]},
+        {p:[1.8,0.8,-51],l:[2.4,0.2,-59]},
+        {p:[-1.2,1,-65],l:[-2.2,0.4,-73]},
+        {p:[0,0.9,-80],l:[0,0,-88]}
+      ].map(k=>({p:new THREE.Vector3(...k.p),l:new THREE.Vector3(...k.l)}));
+      const smooth=t=>t*t*(3-2*t);
+      const tmpP=new THREE.Vector3(),tmpL=new THREE.Vector3();
+      function sample(t){
+        const seg=K.length-1;const f=Math.min(0.99999,Math.max(0,t))*seg;const i=Math.floor(f);const k=smooth(f-i);
+        tmpP.lerpVectors(K[i].p,K[i+1].p,k);tmpL.lerpVectors(K[i].l,K[i+1].l,k);
+      }
+
+      // scroll
+      let target=0,cur=0;
+      const caps=[...document.querySelectorAll('.cap')];
+      const prog=document.querySelector('.progress span');
+      const cue=document.querySelector('#cue');
+      if(window.gsap&&window.ScrollTrigger&&window.Lenis){
+        gsap.registerPlugin(ScrollTrigger);
+        const lenis=new Lenis({duration:1.25,smoothWheel:true});
+        lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+        ScrollTrigger.create({trigger:'.journey',start:'top top',end:'bottom bottom',onUpdate:s=>{target=s.progress;prog.style.height=(s.progress*100)+'%';cue.style.opacity=s.progress>0.02?0:1;}});
+      } else {
+        addEventListener('scroll',()=>{const j=document.querySelector('.journey');const r=j.getBoundingClientRect();const h=j.offsetHeight-innerHeight;target=Math.min(1,Math.max(0,-r.top/h));prog.style.height=(target*100)+'%';});
+      }
+
       const clock=new THREE.Clock();
-      const draw=()=>{const t=clock.getElapsedTime();if(!reduced){pts.rotation.y=t*.02;pts.rotation.x=Math.sin(t*.1)*.05;camera.position.x+=(mx-camera.position.x)*.03;camera.position.y+=(my-camera.position.y)*.03;camera.lookAt(0,0,0)}renderer.render(scene,camera)};
-      if(reduced)draw();else renderer.setAnimationLoop(draw);
-      addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1:1.5));if(reduced)draw()});
-    }catch(e){console.warn('Atmosphere unavailable',e)}
+      function frame(){
+        const dt=clock.getDelta(),t=clock.elapsedTime;
+        cur+=(target-cur)*0.055;
+        sample(cur);
+        camera.position.lerp(tmpP,0.12);
+        camera.lookAt(tmpL);
+        // floaters
+        floaters.forEach(m=>{m.position.y=m.userData.baseY+Math.sin(t*m.userData.spd+m.userData.phase)*m.userData.amp;m.rotation.y+=m.userData.rot*dt;if(m.userData.spinY)m.rotation.y+=m.userData.spinY*dt;});
+        emblem.rotation.y=Math.sin(t*0.3)*0.4;emblem.position.y=0.4+Math.sin(t*0.7)*0.12;
+        particles.rotation.y=t*0.015;
+        // caption opacity by proximity to data-at
+        caps.forEach(c=>{const at=parseFloat(c.dataset.at);const d=Math.abs(cur-at);const o=Math.max(0,1-d/0.075);c.style.opacity=o;c.style.transform=`translate(-50%,${-50 - (cur-at)*120}%)`;});
+        composer.render();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      // fade in
+      requestAnimationFrame(()=>canvas.style.opacity=1);
+
+      addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.4:2));});
+    }catch(err){
+      console.warn('WebGL scene failed, using static fallback.',err);
+      document.documentElement.classList.add('no3d');
+    }
+    }
   </script>
 </body>
 </html>
