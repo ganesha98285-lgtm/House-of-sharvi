@@ -8,7 +8,7 @@
   <title>Sai Kripa Group — Chartered Accountants</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script type="importmap">
   {
     "imports": {
@@ -22,7 +22,8 @@
       color-scheme:dark;
       --bg:#05060b;--gold:#e4bd63;--gold-light:#f7e2a6;--gold-deep:#b1832f;
       --blue:#4b7bd6;--cream:#f6f2e8;--muted:#9aa1b2;--line:rgba(233,214,165,.15);
-      --serif:'Cormorant Garamond',Georgia,serif;
+      --serif:'Playfair Display','Cormorant Garamond',Georgia,serif;
+      --body-serif:'Cormorant Garamond',Georgia,serif;
       font-family:'Manrope',sans-serif;color:var(--cream);background:var(--bg);
     }
     *{box-sizing:border-box}
@@ -257,7 +258,7 @@
     if(rm){document.documentElement.classList.add('rm');loaderEl.classList.add('hide');}
     else{
     try{
-      if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
+      if(document.fonts&&document.fonts.ready){try{await document.fonts.ready;await Promise.all([document.fonts.load("700 60px 'Playfair Display'"),document.fonts.load("italic 700 60px 'Playfair Display'"),document.fonts.load("italic 600 54px 'Playfair Display'"),document.fonts.load("500 40px 'Manrope'")]);}catch(e){}}
       const THREE=await import('three');
       const {EffectComposer}=await import('three/addons/postprocessing/EffectComposer.js');
       const {RenderPass}=await import('three/addons/postprocessing/RenderPass.js');
@@ -270,7 +271,7 @@
       const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
       renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:2));
       renderer.setSize(innerWidth,innerHeight);
-      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 
       const scene=new THREE.Scene();
       scene.fog=new THREE.FogExp2(0x080910,0.017);
@@ -305,25 +306,35 @@
       function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
       function tex(c){const t=new THREE.CanvasTexture(c);t.anisotropy=maxAniso;t.colorSpace=THREE.SRGBColorSpace;return t;}
 
+      const PF="'Playfair Display', Georgia, serif";
+      const MP="'Manrope', sans-serif";
+      // auto-fit a line to a max width
+      function fitFont(x,text,max,weight,style){let s=210;do{x.font=`${style||''} ${weight} ${s}px ${PF}`;if(x.measureText(text).width<=max)break;s-=3;}while(s>18);return s;}
       // brass plaque texture
       function plaqueTex(){
-        const c=makeCanvas(512,320),x=c.getContext('2d');
-        const g=x.createLinearGradient(0,0,512,320);g.addColorStop(0,'#3a2c12');g.addColorStop(.5,'#5a4418');g.addColorStop(1,'#2e230e');x.fillStyle=g;x.fillRect(0,0,512,320);
-        x.strokeStyle='#e9c877';x.lineWidth=6;x.strokeRect(18,18,476,284);
-        x.fillStyle='#f7e2a6';x.textAlign='center';x.font='700 52px Georgia';x.fillText('SAI KRIPA GROUP',256,120);
-        x.font='400 26px Georgia';x.fillStyle='#e6cf9a';x.fillText('CHARTERED ACCOUNTANTS',256,170);
-        x.font='italic 30px Georgia';x.fillStyle='#f7e2a6';x.fillText('CA Pramod Sharma',256,230);
-        x.font='400 20px Manrope, sans-serif';x.fillStyle='#cbb98a';x.fillText('Tax · Finance · Legal · Est. 2024',256,276);
+        const c=makeCanvas(560,360),x=c.getContext('2d');
+        const g=x.createLinearGradient(0,0,560,360);g.addColorStop(0,'#3a2c12');g.addColorStop(.5,'#5f4819');g.addColorStop(1,'#2e230e');x.fillStyle=g;x.fillRect(0,0,560,360);
+        x.strokeStyle='#e9c877';x.lineWidth=6;x.strokeRect(20,20,520,320);
+        x.strokeStyle='rgba(255,235,190,.25)';x.lineWidth=2;x.strokeRect(32,32,496,296);
+        x.textAlign='center';
+        x.fillStyle='#f7e2a6';x.font=`700 ${fitFont(x,'SAI KRIPA GROUP',480,'700')}px ${PF}`;x.fillText('SAI KRIPA GROUP',280,120);
+        x.fillStyle='#e6cf9a';x.font=`500 26px ${MP}`;x.fillText('CHARTERED  ACCOUNTANTS',280,170);
+        x.fillStyle='#f7e2a6';x.font=`italic 600 40px ${PF}`;x.fillText('CA Pramod Sharma',280,232);
+        x.fillStyle='#cbb98a';x.font=`400 22px ${MP}`;x.fillText('Tax · Finance · Legal  ·  Est. 2024',280,286);
         return tex(c);
       }
-      // big interior name sign texture
+      // big interior name sign texture (auto-fit, generous margins — no clipping)
       function signTex(){
-        const c=makeCanvas(1024,384),x=c.getContext('2d');
-        x.clearRect(0,0,1024,384);
-        x.textAlign='center';
-        x.fillStyle='#f7e2a6';x.font='italic 700 150px Georgia';x.fillText('Sai Kripa',512,170);
-        x.fillStyle='#e4bd63';x.font='600 70px Georgia';x.letterSpacing='24px';x.fillText('G R O U P',512,250);
-        x.fillStyle='#cbb98a';x.font='400 34px Manrope, sans-serif';x.fillText('CHARTERED ACCOUNTANTS  ·  CA PRAMOD SHARMA',512,320);
+        const c=makeCanvas(1400,540),x=c.getContext('2d');x.clearRect(0,0,1400,540);x.textAlign='center';
+        const s1=fitFont(x,'Sai Kripa Group',1180,'700','italic');
+        x.shadowColor='rgba(228,189,99,.5)';x.shadowBlur=26;
+        x.fillStyle='#f9e6b4';x.font=`italic 700 ${s1}px ${PF}`;x.fillText('Sai Kripa Group',700,205);
+        x.shadowBlur=0;
+        x.strokeStyle='#c79a42';x.lineWidth=3;x.beginPath();x.moveTo(430,268);x.lineTo(648,268);x.moveTo(752,268);x.lineTo(970,268);x.stroke();
+        x.fillStyle='#e4bd63';x.beginPath();x.moveTo(700,255);x.lineTo(716,268);x.lineTo(700,281);x.lineTo(684,268);x.closePath();x.fill();
+        x.fillStyle='#dccca6';x.font=`500 46px ${MP}`;x.fillText('CHARTERED  ACCOUNTANTS',700,340);
+        x.fillStyle='#f2cf7e';x.font=`italic 600 58px ${PF}`;x.fillText('CA Pramod Sharma',700,424);
+        x.fillStyle='#9fa7bb';x.font=`400 30px ${MP}`;x.fillText('Tax · Finance · Legal   ·   Est. 2024',700,478);
         return tex(c);
       }
       // wall service panel texture
@@ -370,12 +381,41 @@
       // lintel over door + pediment band
       const lintel=new THREE.Mesh(new THREE.BoxGeometry(7,0.7,1.4),stoneTrim);lintel.position.set(0,7.7,1);building.add(lintel);
       const nameBand=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.9,0.12),new THREE.MeshStandardMaterial({color:0x0c1424,roughness:.5,metalness:.2}));nameBand.position.set(0,7.7,1.75);building.add(nameBand);
-      const bandTxt=(()=>{const c=makeCanvas(1024,160),x=c.getContext('2d');x.clearRect(0,0,1024,160);x.textAlign='center';x.fillStyle='#e4bd63';x.font='600 74px Georgia';x.letterSpacing='10px';x.fillText('SAI KRIPA GROUP',512,104);return tex(c);})();
+      const bandTxt=(()=>{const c=makeCanvas(1024,160),x=c.getContext('2d');x.clearRect(0,0,1024,160);x.textAlign='center';x.fillStyle='#e4bd63';x.font="600 70px 'Playfair Display', Georgia, serif";x.fillText('SAI  KRIPA  GROUP',512,106);return tex(c);})();
       const bandMesh=new THREE.Mesh(new THREE.PlaneGeometry(6.2,0.78),new THREE.MeshStandardMaterial({map:bandTxt,transparent:true,emissive:0x4a3410,emissiveIntensity:.7,roughness:.5}));bandMesh.position.set(0,7.7,1.82);building.add(bandMesh);
       // brass plaque beside door
       const plaque=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.5,0.12),new THREE.MeshStandardMaterial({map:plaqueTex(),metalness:.7,roughness:.35,emissive:0x2a1e08,emissiveIntensity:.35}));plaque.position.set(4.6,3.4,0.9);plaque.rotation.y=-0.28;building.add(plaque);
-      // street lamps
-      [-8.5,8.5].forEach(px=>{const post=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.1,5,12),stoneTrim);post.position.set(px,2.5,6);building.add(post);const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.35,20,20),new THREE.MeshStandardMaterial({color:0xffddaa,emissive:0xffbb66,emissiveIntensity:2.2}));bulb.position.set(px,5.1,6);building.add(bulb);const lp=new THREE.PointLight(0xffb060,40,20);lp.position.set(px,5.1,6);building.add(lp);});
+      // ---- LONDON STREET ATMOSPHERE ----
+      const glowTex=(()=>{const c=makeCanvas(128,128),x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,216,150,.95)');g.addColorStop(.3,'rgba(255,182,98,.5)');g.addColorStop(1,'rgba(255,182,98,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+      function lampPost(px,pz,withLight){
+        const post=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.14,5.2,14),stoneTrim);post.position.set(px,2.6,pz);scene.add(post);
+        const lantern=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.75,0.55),new THREE.MeshStandardMaterial({color:0xffe0aa,emissive:0xffba62,emissiveIntensity:2.6,roughness:.4}));lantern.position.set(px,5.45,pz);scene.add(lantern);
+        const cap=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.42,4),gold);cap.position.set(px,5.95,pz);cap.rotation.y=Math.PI/4;scene.add(cap);
+        const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));halo.scale.set(4.4,4.4,1);halo.position.set(px,5.45,pz);scene.add(halo);
+        if(withLight){const lp=new THREE.PointLight(0xffb060,46,24);lp.position.set(px,5.3,pz);scene.add(lp);}
+      }
+      lampPost(-8,6.5,true);lampPost(8,6.5,true);lampPost(-11,16,false);lampPost(11,16,false);
+
+      // wet reflective street + pavement
+      const street=new THREE.Mesh(new THREE.PlaneGeometry(140,150),new THREE.MeshStandardMaterial({color:0x090c15,metalness:.62,roughness:.26,envMapIntensity:1.5}));street.rotation.x=-Math.PI/2;street.position.set(0,-0.05,48);scene.add(street);
+      const pavement=new THREE.Mesh(new THREE.BoxGeometry(72,0.4,9),new THREE.MeshStandardMaterial({color:0x131a29,roughness:.85,metalness:.1}));pavement.position.set(0,0.18,8);scene.add(pavement);
+
+      // neighbouring terrace houses (lit-window facades)
+      function terraceTex(rows){const c=makeCanvas(256,512),x=c.getContext('2d');x.fillStyle='#0e1424';x.fillRect(0,0,256,512);const cols=2,mx=26,my=24,gw=(256-mx*2)/cols,gh=(512-my*2)/rows;for(let r=0;r<rows;r++)for(let cc=0;cc<cols;cc++){const lit=Math.random()<0.52;x.fillStyle=lit?`rgba(255,${(188+Math.random()*44)|0},${(128+Math.random()*44)|0},1)`:'#0a1120';x.fillRect(mx+cc*gw+5,my+r*gh+6,gw-10,gh-15);}return tex(c);}
+      function neighbour(side,i){const w=6.6,h=12+((i*3)%5),z=-i*1.3,x=side*(12.8+i*6.9);const t=terraceTex(Math.max(3,Math.round(h/3)));const front=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.85,roughness:.75});const wallM=new THREE.MeshStandardMaterial({color:0x121828,roughness:.85});const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,8),[wallM,wallM,wallM,wallM,front,wallM]);b.position.set(x,h/2,z);scene.add(b);const corn=new THREE.Mesh(new THREE.BoxGeometry(w+0.5,0.5,8.4),stoneTrim);corn.position.set(x,h+0.1,z);scene.add(corn);}
+      for(let i=0;i<4;i++){neighbour(-1,i);neighbour(1,i);}
+
+      // iron railings in front of the entrance (gap at doorway)
+      for(let rx=-8;rx<=8;rx+=0.62){if(Math.abs(rx)<2.6)continue;const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,1.5,8),gold);bar.position.set(rx,0.95,3.9);scene.add(bar);}
+      [-5.3,5.3].forEach(rx=>{const railTop=new THREE.Mesh(new THREE.BoxGeometry(5.6,0.08,0.08),gold);railTop.position.set(rx,1.62,3.9);scene.add(railTop);});
+
+      // moon + stars
+      const moonMesh=new THREE.Mesh(new THREE.SphereGeometry(3,32,32),new THREE.MeshStandardMaterial({color:0xfff2d2,emissive:0xffeccb,emissiveIntensity:1.5,roughness:1,fog:false}));moonMesh.position.set(-24,33,-16);scene.add(moonMesh);
+      const moonHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.85}));moonHalo.scale.set(24,24,1);moonHalo.position.copy(moonMesh.position);scene.add(moonHalo);
+      const starN=mobile?120:340,stp=new Float32Array(starN*3);for(let i=0;i<starN;i++){stp[i*3]=(Math.random()-.5)*170;stp[i*3+1]=18+Math.random()*55;stp[i*3+2]=-10-Math.random()*90;}const stg=new THREE.BufferGeometry();stg.setAttribute('position',new THREE.BufferAttribute(stp,3));scene.add(new THREE.Points(stg,new THREE.PointsMaterial({color:0xcdd6f0,size:0.34,transparent:true,opacity:.85,depthWrite:false,fog:false})));
+
+      // drifting ground mist
+      const mistN=mobile?36:80,msp=new Float32Array(mistN*3);for(let i=0;i<mistN;i++){msp[i*3]=(Math.random()-.5)*80;msp[i*3+1]=Math.random()*2.4;msp[i*3+2]=6+Math.random()*70;}const msg=new THREE.BufferGeometry();msg.setAttribute('position',new THREE.BufferAttribute(msp,3));const mist=new THREE.Points(msg,new THREE.PointsMaterial({map:glowTex,color:0x5f6a86,size:6,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(mist);
 
       // ---- GRAND DOORS (open on scroll) ----
       const doorMatFrame=gold;
@@ -404,17 +444,22 @@
       const wallL=new THREE.Mesh(new THREE.PlaneGeometry(80,7),wallInt);wallL.rotation.y=Math.PI/2;wallL.position.set(-6,3.5,-35);interior.add(wallL);
       const wallR=new THREE.Mesh(new THREE.PlaneGeometry(80,7),wallInt);wallR.rotation.y=-Math.PI/2;wallR.position.set(6,3.5,-35);interior.add(wallR);
       // ceiling downlights along corridor
-      for(let z=-8;z>-60;z-=8){const dl=new THREE.PointLight(0xffd9a0,26,16);dl.position.set(0,6.4,z);interior.add(dl);const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.08,16),new THREE.MeshStandardMaterial({color:0xffe6bd,emissive:0xffcf87,emissiveIntensity:2}));disc.position.set(0,6.9,z);interior.add(disc);}
+      for(let z=-8;z>-56;z-=6){const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.08,16),new THREE.MeshStandardMaterial({color:0xffe6bd,emissive:0xffcf87,emissiveIntensity:2}));disc.position.set(0,6.9,z);interior.add(disc);}
+      for(let z=-10;z>-56;z-=15){const dl=new THREE.PointLight(0xffd9a0,30,20);dl.position.set(0,6.4,z);interior.add(dl);}
       // reception desk
       const desk=new THREE.Mesh(new THREE.BoxGeometry(4,1.2,1.4),new THREE.MeshStandardMaterial({color:0x14203a,metalness:.4,roughness:.3}));desk.position.set(-3.4,0.6,-11);interior.add(desk);
       const deskTop=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.1,1.6),gold);deskTop.position.set(-3.4,1.25,-11);interior.add(deskTop);
 
       // grand name sign (backlit) high above corridor at z=-13 — the reveal
+      // hanging illuminated name sign — centred above the hall, camera glides under it
       const signImg=signTex();
-      const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),new THREE.MeshStandardMaterial({map:signImg,transparent:true,emissive:0xffffff,emissiveMap:signImg,emissiveIntensity:1.15,roughness:.5}));
-      signMesh.position.set(0,4.6,-13.4);interior.add(signMesh);
-      const signBack=new THREE.Mesh(new THREE.BoxGeometry(10,4.4,0.3),new THREE.MeshStandardMaterial({color:0x0a1120,roughness:.6}));signBack.position.set(0,4.6,-13.7);interior.add(signBack);
-      const signGlow=new THREE.PointLight(0xe4bd63,30,14);signGlow.position.set(0,4.6,-11.5);interior.add(signGlow);
+      const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(7.0,2.7),new THREE.MeshStandardMaterial({map:signImg,transparent:true,emissive:0xffffff,emissiveMap:signImg,emissiveIntensity:1.25,roughness:.5}));
+      signMesh.position.set(0,5.2,-13.4);interior.add(signMesh);
+      const signPanel=new THREE.Mesh(new THREE.BoxGeometry(7.5,3.05,0.22),new THREE.MeshStandardMaterial({color:0x0a1120,roughness:.55,metalness:.2}));signPanel.position.set(0,5.2,-13.66);interior.add(signPanel);
+      const signFrame=new THREE.Mesh(new THREE.BoxGeometry(7.9,3.4,0.14),gold);signFrame.position.set(0,5.2,-13.8);interior.add(signFrame);
+      // suspension rods
+      [-2.7,2.7].forEach(rx=>{const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.5,8),gold);rod.position.set(rx,6.75,-13.5);interior.add(rod);});
+      const signGlow=new THREE.PointLight(0xe4bd63,40,18);signGlow.position.set(0,5.1,-11.6);interior.add(signGlow);
 
       // ---- WALL SERVICE PANELS + props ----
       const floaters=[];
@@ -456,7 +501,7 @@
       // post-processing
       const composer=new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene,camera));
-      if(!mobile){composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.62,0.6,0.8));}
+      if(!mobile){composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.72,0.62,0.78));}
       composer.addPass(new OutputPass());
 
       // camera path
@@ -464,8 +509,8 @@
         {p:[0,4.4,25],l:[0,6,0]},        // establishing facade
         {p:[0,3.4,13],l:[0,4.4,0]},      // approach
         {p:[0,2.9,4.5],l:[0,3.4,-9]},    // at threshold (doors opening)
-        {p:[0,2.9,-6],l:[0,4.4,-13]},    // enter, look up at name sign
-        {p:[0.6,2.7,-15],l:[-5,3,-20]},  // face left panel (taxation)
+        {p:[0,3.1,-7],l:[0,5.0,-13.4]},  // enter, look up at hanging name sign
+        {p:[0.6,2.6,-16],l:[-5,3,-21]},  // face left panel (taxation)
         {p:[-0.6,2.7,-25],l:[5,3,-30]},  // face right panel (accounts)
         {p:[0.6,2.7,-35],l:[-5,3,-40]},  // face left panel (registration)
         {p:[-0.6,2.7,-43],l:[5,3,-48]},  // face right panel (loans)
@@ -474,6 +519,7 @@
       const smooth=t=>t*t*(3-2*t);
       const tmpP=new THREE.Vector3(),tmpL=new THREE.Vector3();
       const curLook=new THREE.Vector3().copy(K[0].l);
+      const basePos=new THREE.Vector3().copy(K[0].p);
       function sample(t){const seg=K.length-1;const f=Math.min(0.99999,Math.max(0,t))*seg;const i=Math.floor(f);const k=smooth(f-i);tmpP.lerpVectors(K[i].p,K[i+1].p,k);tmpL.lerpVectors(K[i].l,K[i+1].l,k);}
 
       let target=0,cur=0;
@@ -496,7 +542,8 @@
         const dt=Math.min(0.05,clock.getDelta()),t=clock.elapsedTime;
         cur+=(target-cur)*0.05;
         sample(cur);
-        camera.position.lerp(tmpP,0.1);
+        basePos.lerp(tmpP,0.1);
+        camera.position.set(basePos.x+Math.sin(t*0.4)*0.06,basePos.y+Math.sin(t*0.55)*0.05,basePos.z);
         curLook.lerp(tmpL,0.1);
         camera.lookAt(curLook);
         // doors open between cur 0.14 and 0.28
