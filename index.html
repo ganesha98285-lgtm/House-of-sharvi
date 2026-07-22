@@ -146,8 +146,7 @@
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <div class="overlay" id="overlay">
-    <div class="cap" data-at="0"><p class="kicker">Chartered Accountants · Est. 2024</p><h1>Sai Kripa<em>Group</em></h1><p>A premium practice for tax, finance &amp; legal. Scroll to step inside.</p></div>
-    <div class="cap" data-at="0.2"><p class="kicker">Welcome</p><h2>Please, <em>come in.</em></h2><p>The doors are open. Step into the office.</p></div>
+    <div class="cap" data-at="0.16"><p class="kicker">Welcome to Sai Kripa Group</p><h2>Please, <em>come in.</em></h2><p>The doors are open — step inside our practice.</p></div>
     <div class="cap" data-at="0.36"><p class="kicker">Under one roof</p><h2>CA <em>Pramod Sharma</em></h2><p class="sig">Sai Kripa Group · Chartered Accountants</p></div>
     <div class="cap" data-at="0.52"><p class="kicker">01 · Taxation</p><h2>Income Tax &amp; <em>GST</em></h2><p>ITR filing, GST registration &amp; returns — accurate and on time.</p></div>
     <div class="cap" data-at="0.68"><p class="kicker">02 · Accounts &amp; Payroll</p><h2>Accounting &amp; <em>TDS</em></h2><p>Bookkeeping, TDS/TCS, ESI &amp; PF — records perfectly in order.</p></div>
@@ -271,7 +270,7 @@
       const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
       renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.4:2));
       renderer.setSize(innerWidth,innerHeight);
-      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.96;
 
       const scene=new THREE.Scene();
       scene.fog=new THREE.FogExp2(0x080910,0.017);
@@ -289,14 +288,14 @@
       // lights
       scene.add(new THREE.AmbientLight(0x334066,0.4));
       const moon=new THREE.DirectionalLight(0x9ab0e0,0.7);moon.position.set(-8,14,10);scene.add(moon);
-      const warmExt=new THREE.PointLight(0xffb060,120,40);warmExt.position.set(0,5,8);scene.add(warmExt);
+      const warmExt=new THREE.PointLight(0xffb060,26,34);warmExt.position.set(0,6,12);scene.add(warmExt);
 
       // materials
       const stone=new THREE.MeshStandardMaterial({color:0x1b2135,roughness:.82,metalness:.05,envMapIntensity:.6});
       const stoneTrim=new THREE.MeshStandardMaterial({color:0x2a3350,roughness:.6,metalness:.1});
       const gold=new THREE.MeshStandardMaterial({color:0xd9ac42,metalness:1,roughness:.24,envMapIntensity:1.4});
       const goldGlow=new THREE.MeshStandardMaterial({color:0xe4bd63,metalness:1,roughness:.28,emissive:0x4a3410,emissiveIntensity:.6,envMapIntensity:1.4});
-      const winMat=new THREE.MeshStandardMaterial({color:0xffcf87,emissive:0xffb257,emissiveIntensity:1.7,roughness:.4});
+      const winMat=new THREE.MeshStandardMaterial({color:0xffcf87,emissive:0xffb257,emissiveIntensity:1.15,roughness:.4});
       const doorGlass=new THREE.MeshPhysicalMaterial({color:0x0b1428,metalness:.3,roughness:.08,clearcoat:1,transmission:.4,thickness:1,envMapIntensity:1.2,emissive:0x1a1405,emissiveIntensity:.3});
       const marble=new THREE.MeshStandardMaterial({color:0x0e1526,metalness:.35,roughness:.16,envMapIntensity:1.2});
       const wallInt=new THREE.MeshStandardMaterial({color:0x161d30,roughness:.7,metalness:.05});
@@ -501,7 +500,7 @@
       // post-processing
       const composer=new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene,camera));
-      if(!mobile){composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.72,0.62,0.78));}
+      if(!mobile){composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.55,0.6,0.85));}
       composer.addPass(new OutputPass());
 
       // camera path
